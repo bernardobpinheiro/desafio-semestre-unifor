@@ -1,0 +1,280 @@
+DESAFIO: UM SEMESTRE NA UNIFOR (Godot 4.7)
+
+COMO ABRIR
+1. Extraia o .zip
+2. Godot > Importar > selecione project.godot
+3. F5 para rodar (abre na tela inicial)
+
+O JOGO SEGUE O STORYBOARD (64 quadros)
+#01 Menu  #02 Aviso  #03 Criação  #04 ônibus chegando  #05 Alex na parada  #06 campus visto de cima
+#07 Bia  #08/#09 Agenda no tablet (tutorial no dia 1)  #10-#19 o dia no campus 3D com o HUD
+#12/#25/#31 aulas no quadro  #13 Balanço  #20 tabela da PD  #16 app Saúde  #26 app Mapa
+#22/#30/#42/#52 cartelas de capítulo  #29 gancho do capítulo 2  #32 app Tarefas  #34 app Revisão
+#35 Flashcards  #36 Pomodoro  #40 Mapa mental  #43 colegas no campus  #45 grafo do grupo de estudo
+#47 o estresse se espalha  #48 Cena 48  #50 crise (vinheta)  #51 Respiração  #53 planejar o dia de
+prova  #55 prova (8 questões)  #57 resultado  #21/#56 noite no quarto  #58 boletim  #59-#63 finais
+#64 créditos.  Diferenças pedidas pela equipe: a criação tem só "ele/ela" (sem "elu"), com
+cabelo e tom de pele; e o menu inicial é o de antes (com Como jogar, Elenco e Ajustes).
+
+VERSÃO 3 (pedido da equipe: escolhas em tudo, minijogos dentro das aulas)
+• Agenda e Balanço voltaram ao jeito de antes (3 painéis com a previsão; "Como foi o seu dia").
+  O Balanço tem o botão "Ver tabela da PD" (mochila).
+• Toda atividade tem uma interação com escolhas (data/dialogos.json, cenas com "atividade"):
+  almoço (prato e com quem sentar), lanche, jantar, bebedouro (inclui a lenda do Bebedouro
+  Sagrado), pausa (respiração, música, conversar), cochilo, NAMI (o que está pesando),
+  monitoria (qual dúvida), grupo de estudo, tarefa (por onde começar) e estudar (como estudar).
+  Cada atividade tem 2 a 4 versões que vão girando. As escolhas mudam status, dinheiro,
+  amizades e o rendimento (efeitos: "status.nutricao", "dinheiro", "amizade.tiago", "estudo", "foco").
+• Aulas: toda aula tem uma atividade para o jogador, girando entre 3 tipos:
+  anotar a explicação (clicar só nos termos da matéria que passam pelo quadro), perguntas para a turma (3 questões) e
+  exercício no quadro (ordenar os tópicos). O resultado multiplica o que se aprende na aula.
+  "Só assistir" também é uma opção (aprende menos). Os minijogos separados deixaram de existir;
+  "Revisar com flashcards" continua abrindo os Flashcards.
+• Diálogos com caminhos: escolhas guardam marcas (tiago_aberto, rafa_descansa, iara_no_grupo...)
+  que liberam cenas diferentes depois ("quando": dia + condição no JSON) e falas diferentes
+  ("se") — ex.: Tiago pede ajuda de madrugada ou some; o Rafa agradece; a Iara entra no grupo;
+  o final Equilíbrio muda conforme quem você ajudou. Uma escolha também pode levar direto a
+  outra cena ("segue").
+
+VERSÃO REFORMULADA (o que mudou para dar mais vida ao jogo)
+• Roteiro: as 28 cenas ganharam falas completas (130 falas no total) e 7 cenas novas:
+  mensagens da mãe (dias 1 e 21), Dona Socorro no capítulo 2, Rafa cansado (depois de 4
+  monitorias), Iara no primeiro grupo de estudo, elogio da Profa. Helena (Cálculo ≥ 60%) e a
+  véspera das provas. Todo dia chegam mensagens no celular (Bia, Rafa, Tiago, mãe, grupo da
+  turma) — data/dialogos.json > mensagens_do_dia.
+• Propósito: cada capítulo tem uma meta (aparece na cartela e no topo da agenda). O Balanço
+  traz o recado de um personagem conforme o seu dia.
+• Cenas: o Alex aparece em todas as cenas de diálogo; o quadro da aula continua visível enquanto
+  o professor fala; clicar na caixa de diálogo agora avança a fala (antes só fora dela).
+• Campus 3D mais parecido com o Storyboard: plaquinhas azul-marinho com o nome dos lugares,
+  bloco de aulas com faixas brancas e janelas, biblioteca com colunas, cantina com telhado e
+  toldo listrado, NAMI casinha rosa com floreiras, quiosque da convivência, guarda-sóis,
+  bancos na praça, caminhos com borda, mais árvores, cores mais vivas.
+• Minijogos: Pomodoro virou "feche as distrações no X antes que abram sozinhas e pegue as
+  ideias"; Flashcards virou quiz contra o relógio com combo (rápido = a carta volta mais tarde).
+  Na prova, o Alex aparece pensando ("Essa eu sei!", "Deu branco...").
+• Agenda: ícone em cada atividade e a linha "Às 23:00: Sono 40 · Nutrição 63..." no rodapé.
+
+COMO O JOGO FUNCIONA (igual aos documentos: GDD, Narrativas, Storyboard e Entregáveis)
+Objetivo: passar nas 4 disciplinas (média ≥ 7 em provas e trabalhos) sem destruir a saúde.
+Cada dia tem 3 etapas:
+1. 07:00 · montar a agenda no celular/tablet. Aulas fixas; você encaixa estudar, monitoria,
+   refeições, bebedouro, pausa, cochilo, NAMI e (cap. 3) grupo de estudo.
+2. 07:00 a 23:00 · o personagem vive o dia sozinho no campus 3D, pela rota do Dijkstra.
+   Você troca a rota (R), muda a velocidade (1/2/3, Espaço), abre o celular (Tab).
+   Aula: bloco fixo em que o domínio sobe (o professor avança a matéria pela ordem topológica).
+   Minijogos curtos e OPCIONAIS que multiplicam o rendimento: Pomodoro (ao estudar),
+   Flashcards (ao revisar), Mapa Mental (na lista de tópicos). Respiração só na crise.
+   Humor: Cadeia de Markov com 5 estados (Bem, Cansado, Ansioso, Sobrecarregado, Crise),
+   sorteado a cada 30 min. Crise só com estresse > 90: o jogo pausa (NAMI ou Respiração).
+3. 23:00 · Balanço: sua agenda × agenda ótima (mochila), eficiência, tabela da PD; dormir 8 h,
+   6 h ou virar a noite.
+Mesada de R$ 150 por semana. Conquistas: Sono dos justos (7 noites de 8 h), Hidratado
+(5 bebedouros num dia), Pediu ajuda (1ª visita ao NAMI), Ótimo de Pareto (100% de eficiência).
+Semana de Provas (dias 36 a 39): planejar o dia (mochila de tempo, energia e dinheiro) e a prova:
+o personagem responde sozinho; a chance de acerto vem do domínio efetivo × rendimento × foco.
+Nota = acertos (de 8) em escala de 10 + 0,3 de bônus do grupo de estudo. Depois da última prova,
+o boletim. Finais: secreto (todas + Bia ficou + Tiago ajudado), Equilíbrio (todas, saúde ≥ 40 —
+decisão da equipe; o documento diz ≥ 65), Nota alta bateria baixa (todas, saúde < 40),
+Quase lá (reprovou em 1), Recomeço (2 ou mais).
+Tutorial do dia 1: arrastar o almoço, seguir a rota, beber água. "Como jogar" fica no menu e no
+celular (app "?").
+
+O QUE TEM NO JOGO
+Tela inicial        Novo jogo, Continuar, Como jogar, Ver elenco, Ajustes, Sair e "Testar telas".
+COMO O JOGO ANDA    Novo jogo -> Aviso -> Criação -> ônibus (#04) -> Alex (#05) -> campus (#06) ->
+                    Bia (#07) -> Agenda (07:00) -> o dia passa no campus -> Balanço (23:00) -> dormir ->
+                    Agenda do dia seguinte ... Semana de Provas (dias 36 a 39) -> Boletim -> Final -> Créditos.
+                    O jogo salva toda vez que você dorme. O número de dias está em
+                    jogo.gd > DIAS_DO_SEMESTRE (42, como nos documentos).
+Aviso               Aviso de conteúdo sobre saúde mental com o CVV 188 (cena 2 do Storyboard, GDD seção 6).
+Criação             Nome, ele/ela, cabelo, tom de pele, cor da roupa e curso.
+                    As falas se adaptam ({nome} e "perdido(a)" -> perdido / perdida).
+App Mapa            No celular (#26): destinos com tempo e água. "Mais rápida" (λ = 0) e "Mais
+                    saudável" (λ = 3): custo do Dijkstra = tempo + λ · minutos no sol.
+                    Tocar num destino mostra a rota no campus. (mapa.tscn 2D ficou só no F1.)
+Boletim             #58: notas, saúde média do semestre, noites viradas, eficiência média e o final.
+Finais              #59 a #63 com os personagens de corpo inteiro; o secreto é a foto do grupo (#60).
+                    Equilíbrio: passou em todas com saúde ≥ 65. Passou com saúde < 65: Nota alta,
+                    bateria baixa. Reprovou em 1: Quase lá. Em 2 ou mais: Recomeço.
+Créditos            Cartão fixo sobre o campus à noite (#64).
+Agenda              Tablet por cima do campus desfocado (#08). Arraste a atividade para o horário,
+                    ou clique nela e depois clique no horário. Clique numa atividade da grade para
+                    tirar. Rodapé: blocos livres usados, energia das atividades e gasto.
+                    Dia 1: balão de tutorial "Arraste o Almoço para as 12:00" (#09).
+                    "Começar o dia" esconde o tablet e o dia acontece no campus 3D.
+                    Crise (a Cadeia de Markov sorteia Crise; só com estresse > 90): vinheta (#50) e o
+                    popup "Ei, tá tudo bem?" (Ir ao NAMI ou Respirar agora).
+BALANÇO (23:00)     #13: Sua agenda (valor × fração realizada) · Agenda ótima (mochila 0/1) ·
+                    Estudo e saúde (domínio ganho e dicas). "Ver tabela da PD" (#20): a grade
+                    dp[i][c]; as bordas laranja são a reconstrução; o mouse mostra a recorrência.
+                    Rodapé: hora de dormir com a qualidade do sono do dia.
+GRAFO SOCIAL        algoritmos/grafo_social.gd. Grupo de estudo = BFS por amizades ≥ 0,5 (#45, na
+                    1ª sessão de grupo). Estresse se espalha por difusão (#47, antes da Cena 48).
+SEMANA DE PROVAS    Seg 36 Cálculo · Ter 37 Lógica · Qua 38 Introdução · Qui 39 Discreta.
+                    #53 planejar o dia: mochila com 3 limites (tempo, energia, dinheiro), testa as
+                    256 combinações. #55 prova: 8 questões, foco e relógio. #57 resultado:
+                    nota = metade das questões certas + metade do preparo (domínio efetivo ×
+                    rendimento do dia) + 0,3 se fez grupo de estudo. Depois: noite no quarto (#21);
+                    na véspera da última prova, a cena #56. Depois da última prova: boletim.
+CAPÍTULOS           Cartela no dia 2 (cap. 1), 8 (cap. 2), 22 (cap. 3) e 36 (cap. 4), com o que
+                    foi desbloqueado. Apps Tarefas e Revisão: cap. 2. Grupo de estudo: cap. 3.
+                    Monitoria: depois que o Rafa se apresenta (dia 2).
+CENAS DA HISTÓRIA   Tocam sozinhas no dia certo, com os personagens de corpo inteiro:
+                    de manhã (antes da agenda), durante o dia (no horário) ou à noite (antes do
+                    Balanço). As regras estão em jogo.gd: cenas_da_manha, cenas_do_bloco,
+                    cenas_depois_do_bloco e cenas_da_noite (seguem o "gatilho" do dialogos.json).
+                    Dia 1: Profa. Helena (08:00) e almoço com a Bia. Dia 2: aula de Lógica,
+                    Rafa e Tiago. Dia 3: lenda do atalho. Dia 8: aula de Discreta/Introdução.
+                    Dia 15 e 24: mensagens da Bia. Dia 18: trabalho em dupla (+20% de estudo).
+                    Dia 22: campus vivo. Dia 32 à noite: Cena 48 do Marcelo. Dia 33: NAMI (se a
+                    Bia ficou). Dia 38: Tiago desaba. Dia 41: última noite (decide o sono).
+                    Condicionais: sexta cansado (dormiu < 6 h), Rafa e o esquecimento, Fantasma
+                    da Biblioteca (estudar depois das 21h), Maldição (Derivada com Limites < 50%),
+                    Árvore da Praça (depois do 1º grupo de estudo).
+                    "Testar telas" tem atalhos para pular para os dias 2, 8, 22 e 36.
+ESTUDO POR TÓPICO   "Estudar um tópico" (até 3x por dia) e "Monitoria" (ter e qui, 16:00) abrem a
+                    lista de tópicos da disciplina na ordem topológica. Cada tópico tem domínio
+                    e memória. Pré-requisito fraco rende menos (Maldição de Cálculo). As aulas
+                    avançam a matéria pelo calendário. À noite a parte "fresca" é esquecida
+                    (curva do esquecimento); revisar e dormir bem consolidam.
+                    Cálculo e Lógica desde o dia 1; Introdução e Discreta a partir do dia 8.
+TAREFAS COM PRAZO   data/tarefas.json (Lista 1 de Cálculo: prazo dia 10, vale 10% etc.).
+                    Aparecem como notificação no dia em que saem. "Fazer uma tarefa" na agenda
+                    escolhe qual. Prazo perto aumenta o estresse; perdeu o prazo = nota 0.
+                    A nota da disciplina = tarefas (pelo peso) + prova (o resto).
+                    App Tarefas (no celular): ordem do heap e barra de pressão.
+                    App Revisão: memória de cada tópico e quando revisar.
+MINIJOGOS           Pomodoro: no 1º estudo do dia (o foco multiplica o estudo).
+                    Flashcards: na atividade "Revisar com flashcards" (repetição espaçada).
+                    Mapa Mental: botão na lista de tópicos (ordem certa = +15% no dia).
+                    Respiração 4-4-6: no popup de crise, em "Respirar agora".
+                    Crise: estresse acima de 90 com o humor "ansioso" (Cadeia de Markov).
+HUD                 Como no Storyboard. Canto esquerdo: "Dia 9 · Ter · Capítulo 2", relógio,
+                    clima (tempo bom / sol forte / chuva / horário de pico), dinheiro, humor e os
+                    5 status em anéis com o número (piscam em vermelho quando estão perigosos).
+                    Canto direito: "Agora: Aula de ... (50%)" e "Próxima: ... às 14:00".
+                    Embaixo: Celular (Tab) · Rota rápida/saudável (R) · Pausar (Espaço) · 1x 2x 3x.
+                    Notificações aparecem no rodapé e somem sozinhas.
+CELULAR (Tab)       Apps: Agenda, Mapa, Saúde, Tarefas e Revisão (cap. 2), Mensagens, Ajustes.
+                    Esc volta para a tela inicial do celular; Tab ou Esc de novo fecha.
+                    O tempo para enquanto o celular está aberto.
+                    Saúde: status, "rendimento de estudo agora" e a curva de Yerkes-Dodson com
+                    o ponto "você", e o que está puxando o rendimento para baixo.
+                    Mensagens: as conversas das cenas (Bia, Rafa...), separadas por dia.
+CAMPUS 3D           campus_3d.gd gera o campus low-poly por código a partir de data/campus.json
+                    (prédios, passarelas cobertas, caminhos no sol, bebedouros, praça com chafariz,
+                    árvores, postes, rua e parada de ônibus). Câmera isométrica ortográfica.
+                    Na agenda o campus fica atrás, escurecido. Ao clicar em "Começar o dia" a
+                    agenda sai da frente, o ônibus chega e o personagem anda sozinho pela rota do
+                    Dijkstra, com setas laranja no chão. A luz muda com a hora (manhã, sol forte,
+                    entardecer às 18h, noite com postes acesos) e chove nos dias de chuva.
+                    Controles: roda do mouse = zoom · Q/E = girar · WASD/setas = mover a câmera ·
+                    F = voltar a seguir o personagem · V = visão aérea.
+                    O app Agenda no celular mostra/esconde a agenda durante o dia.
+ABERTURA            abertura.tscn: o ônibus chega na parada (#04, desenho 2D) e, depois da fala do
+                    Alex, o campus 3D visto de cima com "Campus da Unifor" (#06). Clique pula.
+                    O jogo usa o renderizador Compatibilidade (roda em notebook sem placa de vídeo).
+DESLOCAMENTO        Cada atividade acontece num prédio (aulas de Cálculo/Discreta no Bloco de
+                    Aulas, as outras no Laboratório, almoço na Cantina...). Ao mudar de prédio o
+                    personagem vai pela rota do Dijkstra: gasta água no sol, ganha +30 de
+                    hidratação se passar num bebedouro, e no horário de pico (11h-13h e 17h-18h)
+                    demora mais. R troca para a rota saudável (passarelas cobertas).
+CLIMA               Cada dia tem clima fixo (sorteado pelo número do dia). Em dia de chuva começa
+                    a chover às 17:30, a rota é recalculada e toca o som de chuva.
+RENDIMENTO          Estudo rende = Yerkes-Dodson (estresse) x sono x energia x nutrição x
+                    hidratação (abaixo de 50 atrapalham) x humor. Aparece no app Saúde.
+TESTES              Na tela inicial, o menu "Testar telas" abre qualquer tela direto
+                    (inclusive cada final e os atalhos de dia; "Pular para o dia 36" testa as provas).
+Cena 48 (teste)     Praça à noite, Bia quer trancar. Escolha 1 ou 2. No final: Jogar de novo,
+                    Terminar o dia ou Menu.
+Prova (teste)       prova.tscn: prova solta de qualquer disciplina (a do jogo é semana_provas.tscn).
+Elenco              Alex, Bia, Rafa, Tiago e Dra. Lúcia.
+Cenas (teste)       Lista as 25 cenas do roteiro. Clique numa para tocar (retrato, escolhas, celular).
+Algoritmos (teste)  5 abas: Rotas (Dijkstra + Heap), Agenda (Mochila), Tópicos (Ordenação
+                    topológica), Humor (Cadeia de Markov), Estudo (Esquecimento + Yerkes-Dodson).
+
+CONTROLES
+- Clique ou Enter: completa o texto / avança a fala
+- Escolhas: clique no botão ou tecle 1 / 2 / 3
+- Esc: fecha o painel de Ajustes
+
+ARQUIVOS
+cartela.tscn / .gd        Cartela de abertura de capítulo
+aviso.tscn / .gd          Aviso de conteúdo
+criacao.tscn / .gd        Criação do personagem
+historia.tscn / .gd       Toca uma fila de cenas do roteiro (Jogo.fila_cenas) e segue o jogo
+mapa.tscn / .gd           Mapa do campus (usa algoritmos/rotas.gd)
+boletim.tscn / .gd        Boletim do semestre
+final.tscn / .gd          Cena do final
+creditos.tscn / .gd       Créditos
+agenda.tscn / .gd         Agenda do dia (arrastar e soltar) e o dia passando
+hud.gd                    HUD do topo (classe Hud, use: add_child(Hud.new()))
+data/atividades.json      Atividades da agenda (duração, valor, custo, efeitos) e horários das aulas
+tela_inicial.tscn / .gd   Tela inicial (fundo muda com a hora do computador)
+progresso_dia.tscn / .gd  Tela de progresso do fim do dia
+prova.tscn / .gd          Prova de teste usando a caixa de prova (exam_box.gd)
+ajustes_popup.gd          Painel de volume (Música, Efeitos, Ambiente)
+som.gd                    Autoload "Som": efeitos, música e ambiente
+jogo.gd                   Autoload "Jogo": estado da partida, regras do dia (desgaste, efeitos,
+                          domínio, humor) e save (user://save.json)
+leitor_cenas.gd           Leitor de cenas: toca qualquer cena de data/dialogos.json (await leitor.tocar("id"))
+cenas_demo.tscn / .gd     Tela de teste do leitor de cenas
+algoritmos/               Os algoritmos do GDD, um arquivo por algoritmo:
+  fila_prioridade.gd        Heap mínimo (fila de prioridade) + tarefas por prazo
+  rotas.gd                  Dijkstra no grafo do campus (rota rápida, saudável e com chuva)
+  mochila.gd                Programação dinâmica: melhor agenda do dia
+  ordem_topologica.gd       Algoritmo de Kahn: ordem dos tópicos pelos pré-requisitos
+  humor.gd                  Cadeia de Markov do humor
+  aprendizado.gd            Curva do esquecimento e lei de Yerkes-Dodson
+algoritmos_demo.tscn / .gd Tela que mostra os 5 algoritmos funcionando
+minijogos/                Minijogos e apps do celular (flashcards, pomodoro, mapa_mental, respiracao,
+                          app_tarefas, app_revisao, seletor) e teste.tscn para abrir cada um
+data/tarefas.json         Tarefas com prazo, peso na nota e trabalho necessário
+data/flashcards.json      32 cartas (8 por disciplina), cada uma ligada a um tópico
+data/campus.json          Locais e caminhos do campus (minutos, coberto ou no sol)
+data/topicos.json         32 tópicos (8 por disciplina) com pré-requisitos
+data/provas.json          20 perguntas (5 por disciplina) com resposta e explicação
+data/dialogos.json        Falas do roteiro, escolhas, finais e dicas do Balanço
+assets/                   Sons, cenários, retratos, ícones, logo e fundos (pacote de assets)
+cena_48, elenco, dialogue_box, choice_box, exam_box, wellbeing_popup, personagem,
+praca_fundo, ui_style, demo_ui: feitos pelo Marcelo
+
+SONS
+Som.efeito("notificacao")      efeito de assets/audio/sfx/
+Som.musica("tema_principal")   troca a música com fade
+Som.ambiente("noite_grilos")   troca o som de ambiente com fade
+Todo botão toca clique sozinho, e a caixa de diálogo toca um som ao passar a fala.
+O popup "Ei, tá tudo bem?" toca a notificação ao abrir.
+
+PERGUNTAS DAS PROVAS (data/provas.json)
+Para adicionar: copie um bloco de questão e mude pergunta, alternativas (4),
+correta (0 = A, 1 = B, 2 = C, 3 = D) e explicacao.
+
+ONDE OS ALGORITMOS JÁ SÃO USADOS NO JOGO
+- Agenda e fim do dia: a eficiência vem da mochila (Jogo.calcular_melhor_agenda).
+- Estudo: o domínio ganho usa Yerkes-Dodson; à noite cai pela curva do esquecimento (Jogo.dormir).
+- Humor no HUD: muda a cada hora com a Cadeia de Markov (Jogo.passar_bloco).
+- Jogo.escolher_final(aprovadas, total, saude_media) devolve qual dos 5 finais o jogador ganha.
+- Dijkstra e ordenação topológica estão prontos e aparecem na tela "Algoritmos";
+  entram no jogo quando houver o mapa do campus e a escolha de tópicos.
+
+PRÓXIMOS PASSOS
+- Decidir quantos dias o semestre tem (DIAS_DO_SEMESTRE) e em que dia cada cena acontece.
+  Para tocar cenas num dia: Jogo.fila_cenas = [ids], Jogo.depois_das_cenas = "res://agenda.tscn"
+  e abrir historia.tscn (é assim que o prólogo funciona, em criacao.gd).
+- Capítulos e Semana de Provas: provas nos dias certos, usando Aprendizado.chance_acerto
+  com o domínio de cada disciplina (Jogo.dominio).
+- Equilibrar os números: data/atividades.json (efeitos e valores) e DESGASTE_POR_BLOCO em jogo.gd.
+
+
+AJUSTES E MÚSICA (GDD seções 5 e 6)
+Ajustes (menu ou celular): volume de música, efeitos e ambiente; tamanho do texto (80% a 130%);
+  modo para daltonismo (protanopia, deuteranopia, tritanopia, filtro "daltonize" em daltonismo.gdshader);
+  efeitos de tela liga/desliga (vinheta da crise e partículas de chuva). Tudo fica salvo em user://ajustes.cfg.
+  Código: acessibilidade.gd (autoload "Acessibilidade") e ajustes_popup.gd.
+  Agenda (cartões), HUD, menu e resumo do dia não aumentam o texto, porque já estão cheios.
+Música que segue o humor (som.gd, Som.humor): a cada 30 min a Cadeia de Markov sorteia o humor e a
+  música do dia muda: Bem = normal; Cansado = mais lenta; Ansioso = mais rápida; Sobrecarregado =
+  graves abafados (filtro passa-baixa); Crise = quase silêncio com batimento do coração.
+  O Balanço e a Semana de Provas continuam com faixa própria.
