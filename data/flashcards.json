@@ -1,0 +1,229 @@
+{
+ "descricao": "Cartas do minijogo de flashcards (repetição espaçada).",
+ "cartas": [
+  {
+   "id": "calculo_1",
+   "disciplina": "calculo",
+   "topico": "calc_funcoes",
+   "frente": "Domínio de f(x) = 1/x?",
+   "verso": "Todos os reais, menos 0"
+  },
+  {
+   "id": "calculo_2",
+   "disciplina": "calculo",
+   "topico": "calc_graficos",
+   "frente": "O gráfico de f(x) = x² é uma…",
+   "verso": "Parábola (concavidade para cima)"
+  },
+  {
+   "id": "calculo_3",
+   "disciplina": "calculo",
+   "topico": "calc_limites",
+   "frente": "lim x→2 de (3x + 1)?",
+   "verso": "7"
+  },
+  {
+   "id": "calculo_4",
+   "disciplina": "calculo",
+   "topico": "calc_limites",
+   "frente": "lim x→0 de sen(x)/x?",
+   "verso": "1 (limite fundamental)"
+  },
+  {
+   "id": "calculo_5",
+   "disciplina": "calculo",
+   "topico": "calc_continuidade",
+   "frente": "f é contínua em a quando…",
+   "verso": "lim x→a f(x) = f(a)"
+  },
+  {
+   "id": "calculo_6",
+   "disciplina": "calculo",
+   "topico": "calc_derivada",
+   "frente": "Derivada de x³?",
+   "verso": "3x² (regra da potência)"
+  },
+  {
+   "id": "calculo_7",
+   "disciplina": "calculo",
+   "topico": "calc_regras",
+   "frente": "Derivada de x²·sen(x)?",
+   "verso": "2x·sen(x) + x²·cos(x) (regra do produto)"
+  },
+  {
+   "id": "calculo_8",
+   "disciplina": "calculo",
+   "topico": "calc_integral",
+   "frente": "∫ 2x dx?",
+   "verso": "x² + C"
+  },
+  {
+   "id": "logica_1",
+   "disciplina": "logica",
+   "topico": "log_algoritmos",
+   "frente": "O que é um algoritmo?",
+   "verso": "Uma sequência finita de passos para resolver um problema"
+  },
+  {
+   "id": "logica_2",
+   "disciplina": "logica",
+   "topico": "log_variaveis",
+   "frente": "Qual o tipo de 3.14?",
+   "verso": "Real (float)"
+  },
+  {
+   "id": "logica_3",
+   "disciplina": "logica",
+   "topico": "log_condicionais",
+   "frente": "O que faz o if/senão?",
+   "verso": "Executa um bloco ou outro conforme uma condição"
+  },
+  {
+   "id": "logica_4",
+   "disciplina": "logica",
+   "topico": "log_lacos",
+   "frente": "Quantas vezes roda: para i de 1 até 5?",
+   "verso": "5 vezes"
+  },
+  {
+   "id": "logica_5",
+   "disciplina": "logica",
+   "topico": "log_vetores",
+   "frente": "Índice do 1º elemento de um vetor em C/Python?",
+   "verso": "0"
+  },
+  {
+   "id": "logica_6",
+   "disciplina": "logica",
+   "topico": "log_funcoes",
+   "frente": "Para que serve o return?",
+   "verso": "Devolve um valor e encerra a função"
+  },
+  {
+   "id": "logica_7",
+   "disciplina": "logica",
+   "topico": "log_recursao",
+   "frente": "O que toda recursão precisa ter?",
+   "verso": "Um caso base (condição de parada)"
+  },
+  {
+   "id": "logica_8",
+   "disciplina": "logica",
+   "topico": "log_ordenacao",
+   "frente": "Complexidade do Bubble Sort no pior caso?",
+   "verso": "O(n²)"
+  },
+  {
+   "id": "intro_1",
+   "disciplina": "intro",
+   "topico": "int_historia",
+   "frente": "Quem é considerada a primeira programadora?",
+   "verso": "Ada Lovelace"
+  },
+  {
+   "id": "intro_2",
+   "disciplina": "intro",
+   "topico": "int_binario",
+   "frente": "1011 em binário vale quanto em decimal?",
+   "verso": "11"
+  },
+  {
+   "id": "intro_3",
+   "disciplina": "intro",
+   "topico": "int_bases",
+   "frente": "13 em decimal vale quanto em binário?",
+   "verso": "1101"
+  },
+  {
+   "id": "intro_4",
+   "disciplina": "intro",
+   "topico": "int_booleana",
+   "frente": "Resultado de 1 AND 0?",
+   "verso": "0"
+  },
+  {
+   "id": "intro_5",
+   "disciplina": "intro",
+   "topico": "int_portas",
+   "frente": "Porta que inverte o sinal?",
+   "verso": "NOT"
+  },
+  {
+   "id": "intro_6",
+   "disciplina": "intro",
+   "topico": "int_arquitetura",
+   "frente": "O que a CPU faz?",
+   "verso": "Busca, decodifica e executa instruções"
+  },
+  {
+   "id": "intro_7",
+   "disciplina": "intro",
+   "topico": "int_so",
+   "frente": "Função do sistema operacional?",
+   "verso": "Gerenciar hardware, memória, arquivos e processos"
+  },
+  {
+   "id": "intro_8",
+   "disciplina": "intro",
+   "topico": "int_redes",
+   "frente": "Para que serve o endereço IP?",
+   "verso": "Identificar um dispositivo na rede"
+  },
+  {
+   "id": "discreta_1",
+   "disciplina": "discreta",
+   "topico": "dis_conjuntos",
+   "frente": "{1,2} ∪ {2,3}?",
+   "verso": "{1, 2, 3}"
+  },
+  {
+   "id": "discreta_2",
+   "disciplina": "discreta",
+   "topico": "dis_conjuntos",
+   "frente": "Quantos subconjuntos tem um conjunto de 3 elementos?",
+   "verso": "8 (2³)"
+  },
+  {
+   "id": "discreta_3",
+   "disciplina": "discreta",
+   "topico": "dis_logica",
+   "frente": "p → q é falso quando…",
+   "verso": "p é verdadeiro e q é falso"
+  },
+  {
+   "id": "discreta_4",
+   "disciplina": "discreta",
+   "topico": "dis_provas",
+   "frente": "Contrapositiva de p → q?",
+   "verso": "¬q → ¬p"
+  },
+  {
+   "id": "discreta_5",
+   "disciplina": "discreta",
+   "topico": "dis_inducao",
+   "frente": "Os dois passos da indução?",
+   "verso": "Caso base e passo indutivo"
+  },
+  {
+   "id": "discreta_6",
+   "disciplina": "discreta",
+   "topico": "dis_relacoes",
+   "frente": "Relação reflexiva: o que vale para todo a?",
+   "verso": "a R a"
+  },
+  {
+   "id": "discreta_7",
+   "disciplina": "discreta",
+   "topico": "dis_combinatoria",
+   "frente": "C(5, 2)?",
+   "verso": "10"
+  },
+  {
+   "id": "discreta_8",
+   "disciplina": "discreta",
+   "topico": "dis_grafos",
+   "frente": "Soma dos graus de um grafo?",
+   "verso": "2·|E| (o dobro do número de arestas)"
+  }
+ ]
+}

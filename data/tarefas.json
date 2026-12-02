@@ -1,0 +1,86 @@
+{
+ "descricao": "Tarefas com prazo. liberada = dia em que aparece; prazo = último dia para entregar; peso = parte da nota da disciplina (0,10 = 10%); blocos = blocos de 30 min de trabalho para terminar.",
+ "tarefas": [
+  {
+   "id": "lista1_calc",
+   "nome": "Lista 1 de Cálculo I",
+   "disciplina": "calculo",
+   "liberada": 7,
+   "prazo": 10,
+   "peso": 0.1,
+   "blocos": 4
+  },
+  {
+   "id": "exercicios_logica",
+   "nome": "Exercícios de Lógica",
+   "disciplina": "logica",
+   "liberada": 6,
+   "prazo": 18,
+   "peso": 0.05,
+   "blocos": 2
+  },
+  {
+   "id": "trabalho_intro",
+   "nome": "Trabalho em dupla · Introdução",
+   "disciplina": "intro",
+   "liberada": 8,
+   "prazo": 13,
+   "peso": 0.2,
+   "blocos": 6
+  },
+  {
+   "id": "lista1_discreta",
+   "nome": "Lista 1 de Discreta",
+   "disciplina": "discreta",
+   "liberada": 8,
+   "prazo": 15,
+   "peso": 0.1,
+   "blocos": 4
+  },
+  {
+   "id": "leitura_intro",
+   "nome": "Leitura · Introdução",
+   "disciplina": "intro",
+   "liberada": 9,
+   "prazo": 20,
+   "peso": 0.0,
+   "blocos": 2
+  },
+  {
+   "id": "lista2_calc",
+   "nome": "Lista 2 de Cálculo I",
+   "disciplina": "calculo",
+   "liberada": 15,
+   "prazo": 24,
+   "peso": 0.1,
+   "blocos": 4
+  },
+  {
+   "id": "projeto_logica",
+   "nome": "Projeto de Lógica",
+   "disciplina": "logica",
+   "liberada": 16,
+   "prazo": 30,
+   "peso": 0.2,
+   "blocos": 8
+  },
+  {
+   "id": "lista2_discreta",
+   "nome": "Lista 2 de Discreta",
+   "disciplina": "discreta",
+   "liberada": 20,
+   "prazo": 28,
+   "peso": 0.1,
+   "blocos": 4
+  },
+  {
+   "id": "seminario_intro",
+   "nome": "Seminário de Introdução",
+   "disciplina": "intro",
+   "liberada": 22,
+   "prazo": 33,
+   "peso": 0.1,
+   "blocos": 4
+  }
+ ]
+}

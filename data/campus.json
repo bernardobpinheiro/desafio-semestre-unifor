@@ -1,0 +1,213 @@
+{
+ "descricao": "Grafo do campus. minutos = tempo de caminhada; coberto = passarela na sombra. x/y = posição no mapa (800 x 460).",
+ "locais": [
+  {
+   "id": "parada",
+   "nome": "Parada de ônibus",
+   "x": 60,
+   "y": 400
+  },
+  {
+   "id": "entrada",
+   "nome": "Entrada",
+   "x": 180,
+   "y": 380
+  },
+  {
+   "id": "praca",
+   "nome": "Praça central",
+   "x": 380,
+   "y": 260
+  },
+  {
+   "id": "bebedouro_1",
+   "nome": "Bebedouro da praça",
+   "x": 290,
+   "y": 330,
+   "bebedouro": true
+  },
+  {
+   "id": "bloco_aulas",
+   "nome": "Bloco de Aulas",
+   "x": 570,
+   "y": 110
+  },
+  {
+   "id": "laboratorio",
+   "nome": "Laboratório",
+   "x": 710,
+   "y": 200
+  },
+  {
+   "id": "biblioteca",
+   "nome": "Biblioteca",
+   "x": 640,
+   "y": 390
+  },
+  {
+   "id": "bebedouro_2",
+   "nome": "Bebedouro da biblioteca",
+   "x": 520,
+   "y": 330,
+   "bebedouro": true
+  },
+  {
+   "id": "cantina",
+   "nome": "Cantina",
+   "x": 230,
+   "y": 140
+  },
+  {
+   "id": "convivencia",
+   "nome": "Convivência",
+   "x": 400,
+   "y": 70
+  },
+  {
+   "id": "nami",
+   "nome": "NAMI",
+   "x": 100,
+   "y": 240
+  },
+  {
+   "id": "passarela_a",
+   "nome": "Passarela coberta A",
+   "x": 290,
+   "y": 215
+  },
+  {
+   "id": "passarela_b",
+   "nome": "Passarela coberta B",
+   "x": 500,
+   "y": 225
+  }
+ ],
+ "caminhos": [
+  {
+   "de": "parada",
+   "para": "entrada",
+   "minutos": 3,
+   "coberto": false
+  },
+  {
+   "de": "entrada",
+   "para": "bebedouro_1",
+   "minutos": 2,
+   "coberto": false
+  },
+  {
+   "de": "entrada",
+   "para": "nami",
+   "minutos": 4,
+   "coberto": true
+  },
+  {
+   "de": "bebedouro_1",
+   "para": "praca",
+   "minutos": 2,
+   "coberto": false
+  },
+  {
+   "de": "entrada",
+   "para": "praca",
+   "minutos": 4,
+   "coberto": false
+  },
+  {
+   "de": "nami",
+   "para": "passarela_a",
+   "minutos": 3,
+   "coberto": true
+  },
+  {
+   "de": "nami",
+   "para": "cantina",
+   "minutos": 4,
+   "coberto": false
+  },
+  {
+   "de": "passarela_a",
+   "para": "cantina",
+   "minutos": 2,
+   "coberto": true
+  },
+  {
+   "de": "passarela_a",
+   "para": "praca",
+   "minutos": 2,
+   "coberto": true
+  },
+  {
+   "de": "praca",
+   "para": "passarela_b",
+   "minutos": 2,
+   "coberto": true
+  },
+  {
+   "de": "passarela_a",
+   "para": "convivencia",
+   "minutos": 3,
+   "coberto": true
+  },
+  {
+   "de": "cantina",
+   "para": "convivencia",
+   "minutos": 3,
+   "coberto": false
+  },
+  {
+   "de": "convivencia",
+   "para": "bloco_aulas",
+   "minutos": 3,
+   "coberto": true
+  },
+  {
+   "de": "praca",
+   "para": "bloco_aulas",
+   "minutos": 4,
+   "coberto": false
+  },
+  {
+   "de": "passarela_b",
+   "para": "bloco_aulas",
+   "minutos": 3,
+   "coberto": true
+  },
+  {
+   "de": "passarela_b",
+   "para": "laboratorio",
+   "minutos": 4,
+   "coberto": true
+  },
+  {
+   "de": "bloco_aulas",
+   "para": "laboratorio",
+   "minutos": 2,
+   "coberto": false
+  },
+  {
+   "de": "passarela_b",
+   "para": "bebedouro_2",
+   "minutos": 2,
+   "coberto": true
+  },
+  {
+   "de": "bebedouro_2",
+   "para": "biblioteca",
+   "minutos": 2,
+   "coberto": true
+  },
+  {
+   "de": "praca",
+   "para": "biblioteca",
+   "minutos": 4,
+   "coberto": false
+  },
+  {
+   "de": "laboratorio",
+   "para": "biblioteca",
+   "minutos": 4,
+   "coberto": false
+  }
+ ]
+}

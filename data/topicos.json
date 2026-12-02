@@ -1,0 +1,244 @@
+{
+ "descricao": "Tópicos de cada disciplina e seus pré-requisitos (requer). A ordem no arquivo é misturada de propósito: quem organiza é a ordenação topológica.",
+ "disciplinas": [
+  {
+   "id": "calculo",
+   "nome": "Cálculo I",
+   "topicos": [
+    {
+     "id": "calc_aplicacoes",
+     "nome": "Aplicações da derivada",
+     "requer": [
+      "calc_regras",
+      "calc_graficos"
+     ]
+    },
+    {
+     "id": "calc_limites",
+     "nome": "Limites",
+     "requer": [
+      "calc_funcoes"
+     ]
+    },
+    {
+     "id": "calc_integral",
+     "nome": "Integral",
+     "requer": [
+      "calc_regras"
+     ]
+    },
+    {
+     "id": "calc_funcoes",
+     "nome": "Funções",
+     "requer": []
+    },
+    {
+     "id": "calc_derivada",
+     "nome": "Derivada",
+     "requer": [
+      "calc_limites"
+     ]
+    },
+    {
+     "id": "calc_continuidade",
+     "nome": "Continuidade",
+     "requer": [
+      "calc_limites"
+     ]
+    },
+    {
+     "id": "calc_graficos",
+     "nome": "Gráficos de funções",
+     "requer": [
+      "calc_funcoes"
+     ]
+    },
+    {
+     "id": "calc_regras",
+     "nome": "Regras de derivação",
+     "requer": [
+      "calc_derivada"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logica",
+   "nome": "Lógica de Programação",
+   "topicos": [
+    {
+     "id": "log_ordenacao",
+     "nome": "Ordenação",
+     "requer": [
+      "log_vetores",
+      "log_funcoes"
+     ]
+    },
+    {
+     "id": "log_variaveis",
+     "nome": "Variáveis e tipos",
+     "requer": [
+      "log_algoritmos"
+     ]
+    },
+    {
+     "id": "log_lacos",
+     "nome": "Laços de repetição",
+     "requer": [
+      "log_condicionais"
+     ]
+    },
+    {
+     "id": "log_recursao",
+     "nome": "Recursão",
+     "requer": [
+      "log_funcoes"
+     ]
+    },
+    {
+     "id": "log_algoritmos",
+     "nome": "Algoritmos",
+     "requer": []
+    },
+    {
+     "id": "log_vetores",
+     "nome": "Vetores",
+     "requer": [
+      "log_lacos"
+     ]
+    },
+    {
+     "id": "log_condicionais",
+     "nome": "Condicionais",
+     "requer": [
+      "log_variaveis"
+     ]
+    },
+    {
+     "id": "log_funcoes",
+     "nome": "Funções",
+     "requer": [
+      "log_lacos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "nome": "Introdução à Computação",
+   "topicos": [
+    {
+     "id": "int_arquitetura",
+     "nome": "Arquitetura de computadores",
+     "requer": [
+      "int_portas"
+     ]
+    },
+    {
+     "id": "int_binario",
+     "nome": "Sistema binário",
+     "requer": []
+    },
+    {
+     "id": "int_redes",
+     "nome": "Redes",
+     "requer": [
+      "int_so"
+     ]
+    },
+    {
+     "id": "int_bases",
+     "nome": "Conversão de bases",
+     "requer": [
+      "int_binario"
+     ]
+    },
+    {
+     "id": "int_portas",
+     "nome": "Portas lógicas",
+     "requer": [
+      "int_booleana"
+     ]
+    },
+    {
+     "id": "int_so",
+     "nome": "Sistemas operacionais",
+     "requer": [
+      "int_arquitetura"
+     ]
+    },
+    {
+     "id": "int_booleana",
+     "nome": "Álgebra booleana",
+     "requer": [
+      "int_binario"
+     ]
+    },
+    {
+     "id": "int_historia",
+     "nome": "História da computação",
+     "requer": []
+    }
+   ]
+  },
+  {
+   "id": "discreta",
+   "nome": "Matemática Discreta",
+   "topicos": [
+    {
+     "id": "dis_grafos",
+     "nome": "Grafos",
+     "requer": [
+      "dis_relacoes",
+      "dis_combinatoria"
+     ]
+    },
+    {
+     "id": "dis_provas",
+     "nome": "Técnicas de prova",
+     "requer": [
+      "dis_logica"
+     ]
+    },
+    {
+     "id": "dis_conjuntos",
+     "nome": "Conjuntos",
+     "requer": []
+    },
+    {
+     "id": "dis_inducao",
+     "nome": "Indução",
+     "requer": [
+      "dis_provas"
+     ]
+    },
+    {
+     "id": "dis_relacoes",
+     "nome": "Relações",
+     "requer": [
+      "dis_conjuntos"
+     ]
+    },
+    {
+     "id": "dis_logica",
+     "nome": "Lógica proposicional",
+     "requer": []
+    },
+    {
+     "id": "dis_funcoes",
+     "nome": "Funções",
+     "requer": [
+      "dis_relacoes"
+     ]
+    },
+    {
+     "id": "dis_combinatoria",
+     "nome": "Combinatória",
+     "requer": [
+      "dis_conjuntos"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "descricao": "Atividades da agenda. blocos = 30 min cada. valor = pontos-base (a mochila usa). efeitos = quanto muda cada status no total. dinheiro = custo em R$. escolhe = 'topico' ou 'tarefa' (abre a lista ao soltar o cartão). repetivel = quantas vezes por dia (padrão 1). bonus = multiplica o ganho de domínio. horario + dias_semana = só nesse horário e nesses dias (0 = segunda). local = id do local em campus.json. capitulo = capítulo em que a atividade aparece. requer_cena = só depois dessa cena.",
+ "aulas_fixas": [
+  {
+   "inicio": "08:00",
+   "blocos": 4
+  },
+  {
+   "inicio": "14:00",
+   "blocos": 4
+  }
+ ],
+ "atividades": [
+  {
+   "id": "estudar",
+   "nome": "Estudar um tópico",
+   "categoria": "estudo",
+   "blocos": 2,
+   "valor": 16,
+   "dinheiro": 0,
+   "efeitos": {
+    "energia": -6,
+    "estresse": 4
+   },
+   "escolhe": "topico",
+   "repetivel": 3,
+   "local": "biblioteca"
+  },
+  {
+   "id": "monitoria",
+   "nome": "Monitoria com o Rafa",
+   "categoria": "estudo",
+   "blocos": 2,
+   "valor": 18,
+   "dinheiro": 0,
+   "efeitos": {
+    "energia": -4,
+    "estresse": 1
+   },
+   "escolhe": "topico",
+   "bonus": 1.4,
+   "local": "laboratorio",
+   "horario": "16:00",
+   "dias_semana": [
+    1,
+    3
+   ],
+   "requer_cena": "rafa_monitoria"
+  },
+  {
+   "id": "tarefa",
+   "nome": "Fazer uma tarefa",
+   "categoria": "estudo",
+   "blocos": 2,
+   "valor": 14,
+   "dinheiro": 0,
+   "efeitos": {
+    "energia": -6,
+    "estresse": 3
+   },
+   "escolhe": "tarefa",
+   "repetivel": 2,
+   "local": "laboratorio"
+  },
+  {
+   "id": "revisar",
+   "nome": "Revisar com flashcards",
+   "categoria": "estudo",
+   "blocos": 1,
+   "valor": 10,
+   "dinheiro": 0,
+   "efeitos": {
+    "energia": -2,
+    "estresse": 1
+   },
+   "estuda": "revisao",
+   "local": "biblioteca"
+  },
+  {
+   "id": "grupo",
+   "nome": "Grupo de estudo na biblioteca",
+   "categoria": "estudo",
+   "blocos": 4,
+   "valor": 24,
+   "dinheiro": 0,
+   "efeitos": {
+    "energia": -6,
+    "estresse": -3
+   },
+   "estuda": "grupo",
+   "local": "biblioteca",
+   "capitulo": 3
+  },
+  {
+   "id": "almoco",
+   "nome": "Almoço completo",
+   "categoria": "refeicao",
+   "blocos": 2,
+   "valor": 20,
+   "dinheiro": 15,
+   "efeitos": {
+    "nutricao": 45,
+    "energia": 6
+   },
+   "local": "cantina",
+   "abre": "11:00",
+   "fecha": "14:30"
+  },
+  {
+   "id": "lanche",
+   "nome": "Lanche rápido",
+   "categoria": "refeicao",
+   "blocos": 1,
+   "valor": 7,
+   "dinheiro": 7,
+   "efeitos": {
+    "nutricao": 18
+   },
+   "local": "cantina"
+  },
+  {
+   "id": "jantar",
+   "nome": "Jantar",
+   "categoria": "refeicao",
+   "blocos": 2,
+   "valor": 14,
+   "dinheiro": 12,
+   "efeitos": {
+    "nutricao": 35
+   },
+   "local": "cantina"
+  },
+  {
+   "id": "bebedouro",
+   "nome": "Passar no bebedouro",
+   "categoria": "saude",
+   "blocos": 1,
+   "valor": 8,
+   "dinheiro": 0,
+   "efeitos": {
+    "hidratacao": 35
+   },
+   "local": "bebedouro_1"
+  },
+  {
+   "id": "pausa",
+   "nome": "Pausa para descansar",
+   "categoria": "descanso",
+   "blocos": 1,
+   "valor": 10,
+   "dinheiro": 0,
+   "efeitos": {
+    "estresse": -10,
+    "energia": 4
+   },
+   "local": "convivencia"
+  },
+  {
+   "id": "cochilo",
+   "nome": "Cochilo curto",
+   "categoria": "descanso",
+   "blocos": 1,
+   "valor": 9,
+   "dinheiro": 0,
+   "efeitos": {
+    "sono": 12,
+    "energia": 10
+   },
+   "local": "convivencia"
+  },
+  {
+   "id": "nami",
+   "nome": "Apoio psicológico (NAMI)",
+   "categoria": "saude",
+   "blocos": 2,
+   "valor": 12,
+   "dinheiro": 0,
+   "efeitos": {
+    "estresse": -22
+   },
+   "local": "nami"
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "versao": 1,
+ "observacoes": [
+  "correta = índice da alternativa certa (0 = A, 1 = B, 2 = C, 3 = D)",
+  "topico = tópico da disciplina (usado para ligar a chance de acerto ao domínio do jogador)",
+  "segundos = tempo por questão",
+  "A prova da Semana de Provas usa as 8 questões de cada disciplina (Storyboard #55)."
+ ],
+ "segundos_por_questao": 60,
+ "disciplinas": [
+  {
+   "id": "calculo",
+   "nome": "Cálculo I",
+   "questoes": [
+    {
+     "topico": "Funções",
+     "pergunta": "Se f(x) = 2x + 3, quanto vale f(4)?",
+     "alternativas": [
+      "8",
+      "11",
+      "14",
+      "9"
+     ],
+     "correta": 1,
+     "explicacao": "f(4) = 2·4 + 3 = 11."
+    },
+    {
+     "topico": "Limites",
+     "pergunta": "Quanto vale o limite de (x² − 4) / (x − 2) quando x tende a 2?",
+     "alternativas": [
+      "0",
+      "2",
+      "4",
+      "Não existe"
+     ],
+     "correta": 2,
+     "explicacao": "x² − 4 = (x − 2)(x + 2). Cortando (x − 2), sobra x + 2, que vale 4 em x = 2."
+    },
+    {
+     "topico": "Limites",
+     "pergunta": "Quanto vale o limite de sen(x) / x quando x tende a 0?",
+     "alternativas": [
+      "0",
+      "1",
+      "Infinito",
+      "Não existe"
+     ],
+     "correta": 1,
+     "explicacao": "É o limite fundamental trigonométrico: vale 1."
+    },
+    {
+     "topico": "Derivadas",
+     "pergunta": "Qual é a derivada de f(x) = x³?",
+     "alternativas": [
+      "3x²",
+      "x²",
+      "3x",
+      "x⁴ / 4"
+     ],
+     "correta": 0,
+     "explicacao": "Regra da potência: a derivada de xⁿ é n·xⁿ⁻¹."
+    },
+    {
+     "topico": "Derivadas",
+     "pergunta": "Qual é a derivada de f(x) = x² · sen(x)?",
+     "alternativas": [
+      "2x · cos(x)",
+      "2x · sen(x) + x² · cos(x)",
+      "x² · cos(x)",
+      "2 · sen(x)"
+     ],
+     "correta": 1,
+     "explicacao": "Regra do produto: (uv)' = u'v + uv'."
+    },
+    {
+     "topico": "Derivadas",
+     "pergunta": "Qual é a derivada de f(x) = x² · sen(x)?",
+     "alternativas": [
+      "2x · cos(x)",
+      "2x · sen(x) + x² · cos(x)",
+      "x² · cos(x)",
+      "2 · sen(x)"
+     ],
+     "correta": 1,
+     "explicacao": "Regra do produto: (uv)' = u'v + uv' = 2x·sen(x) + x²·cos(x)."
+    },
+    {
+     "topico": "Continuidade",
+     "pergunta": "f(x) = 1/x é contínua em x = 0?",
+     "alternativas": [
+      "Sim",
+      "Não, f(0) não existe",
+      "Sim, vale 0",
+      "Só pela direita"
+     ],
+     "correta": 1,
+     "explicacao": "Para ser contínua em 0, f(0) precisa existir. 1/0 não existe."
+    },
+    {
+     "topico": "Derivadas",
+     "pergunta": "Qual é a derivada de x³?",
+     "alternativas": [
+      "3x²",
+      "x²",
+      "3x",
+      "x⁴/4"
+     ],
+     "correta": 0,
+     "explicacao": "Regra da potência: (xⁿ)' = n·xⁿ⁻¹, então (x³)' = 3x²."
+    }
+   ]
+  },
+  {
+   "id": "logica",
+   "nome": "Lógica de Programação",
+   "questoes": [
+    {
+     "topico": "Variáveis",
+     "pergunta": "Depois de x = 5 e x = x + 2 * 3, quanto vale x?",
+     "alternativas": [
+      "21",
+      "11",
+      "13",
+      "10"
+     ],
+     "correta": 1,
+     "explicacao": "A multiplicação vem antes: 2 * 3 = 6, e 5 + 6 = 11."
+    },
+    {
+     "topico": "Repetição",
+     "pergunta": "Quantas vezes \"Oi\" aparece em: para i de 0 enquanto i < 5, faça escreva(\"Oi\") e i = i + 1?",
+     "alternativas": [
+      "4",
+      "5",
+      "6",
+      "Infinitas"
+     ],
+     "correta": 1,
+     "explicacao": "i assume 0, 1, 2, 3 e 4: são 5 repetições."
+    },
+    {
+     "topico": "Repetição",
+     "pergunta": "Qual destes trechos entra em loop infinito?",
+     "alternativas": [
+      "i = 0; enquanto i < 3: i = i + 1",
+      "i = 0; enquanto i < 3: escreva(i)",
+      "para i de 0 até 2: escreva(i)",
+      "i = 3; enquanto i < 3: i = i + 1"
+     ],
+     "correta": 1,
+     "explicacao": "Em B o valor de i nunca muda, então a condição i < 3 é sempre verdadeira."
+    },
+    {
+     "topico": "Operadores",
+     "pergunta": "Qual é o resultado de 7 % 3 (resto da divisão)?",
+     "alternativas": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "correta": 0,
+     "explicacao": "7 dividido por 3 dá 2 e sobra 1."
+    },
+    {
+     "topico": "Condicionais",
+     "pergunta": "Qual é o valor de (verdadeiro E falso) OU verdadeiro?",
+     "alternativas": [
+      "Falso",
+      "Verdadeiro",
+      "Depende da linguagem",
+      "Erro"
+     ],
+     "correta": 1,
+     "explicacao": "verdadeiro E falso dá falso; falso OU verdadeiro dá verdadeiro."
+    },
+    {
+     "topico": "Vetores",
+     "pergunta": "Num vetor v = [4, 7, 9], quanto vale v[1]?",
+     "alternativas": [
+      "4",
+      "7",
+      "9",
+      "Erro"
+     ],
+     "correta": 1,
+     "explicacao": "Os índices começam em 0: v[0] = 4, v[1] = 7."
+    },
+    {
+     "topico": "Funções",
+     "pergunta": "O que uma função com 'return x * 2' devolve quando x = 5?",
+     "alternativas": [
+      "5",
+      "7",
+      "10",
+      "25"
+     ],
+     "correta": 2,
+     "explicacao": "5 · 2 = 10."
+    },
+    {
+     "topico": "Repetição",
+     "pergunta": "Quantas vezes o laço 'para i de 1 até 10 passo 3' repete?",
+     "alternativas": [
+      "3",
+      "4",
+      "10",
+      "9"
+     ],
+     "correta": 1,
+     "explicacao": "i vale 1, 4, 7 e 10: quatro repetições."
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "nome": "Introdução à Computação",
+   "questoes": [
+    {
+     "topico": "História",
+     "pergunta": "Quem escreveu, em 1843, o primeiro algoritmo pensado para uma máquina?",
+     "alternativas": [
+      "Alan Turing",
+      "Ada Lovelace",
+      "Charles Darwin",
+      "Grace Hopper"
+     ],
+     "correta": 1,
+     "explicacao": "Ada Lovelace escreveu o algoritmo para a Máquina Analítica de Charles Babbage."
+    },
+    {
+     "topico": "Representação",
+     "pergunta": "Quantos bits tem 1 byte?",
+     "alternativas": [
+      "4",
+      "8",
+      "16",
+      "10"
+     ],
+     "correta": 1,
+     "explicacao": "1 byte = 8 bits."
+    },
+    {
+     "topico": "Representação",
+     "pergunta": "Quanto vale o número binário 1010 em decimal?",
+     "alternativas": [
+      "10",
+      "12",
+      "5",
+      "1010"
+     ],
+     "correta": 0,
+     "explicacao": "1·8 + 0·4 + 1·2 + 0·1 = 10."
+    },
+    {
+     "topico": "Hardware",
+     "pergunta": "Qual componente executa as instruções de um programa?",
+     "alternativas": [
+      "Memória RAM",
+      "Processador (CPU)",
+      "Disco rígido",
+      "Monitor"
+     ],
+     "correta": 1,
+     "explicacao": "A CPU busca e executa as instruções; a memória só guarda dados e programas."
+    },
+    {
+     "topico": "Algoritmos",
+     "pergunta": "O que é um algoritmo?",
+     "alternativas": [
+      "Um tipo de computador",
+      "Uma sequência finita de passos para resolver um problema",
+      "Uma linguagem de programação",
+      "Um erro no programa"
+     ],
+     "correta": 1,
+     "explicacao": "Algoritmo é a receita: passos bem definidos que terminam."
+    },
+    {
+     "topico": "Representação",
+     "pergunta": "Quanto é 1010 (binário) em decimal?",
+     "alternativas": [
+      "8",
+      "10",
+      "12",
+      "1010"
+     ],
+     "correta": 1,
+     "explicacao": "1·8 + 0·4 + 1·2 + 0·1 = 10."
+    },
+    {
+     "topico": "Hardware",
+     "pergunta": "Qual memória perde os dados quando o computador desliga?",
+     "alternativas": [
+      "HD",
+      "SSD",
+      "RAM",
+      "Pendrive"
+     ],
+     "correta": 2,
+     "explicacao": "A RAM é volátil: precisa de energia para guardar os dados."
+    },
+    {
+     "topico": "Algoritmos",
+     "pergunta": "Um algoritmo é...",
+     "alternativas": [
+      "Um tipo de computador",
+      "Uma sequência finita de passos para resolver um problema",
+      "Uma linguagem de programação",
+      "Um vírus"
+     ],
+     "correta": 1,
+     "explicacao": "Algoritmo = passos bem definidos que terminam e resolvem um problema."
+    }
+   ]
+  },
+  {
+   "id": "discreta",
+   "nome": "Matemática Discreta",
+   "questoes": [
+    {
+     "topico": "Grafos",
+     "pergunta": "Em qualquer grafo, a soma dos graus de todos os vértices é igual a:",
+     "alternativas": [
+      "o número de vértices",
+      "o número de arestas",
+      "duas vezes o número de arestas",
+      "o quadrado do número de arestas"
+     ],
+     "correta": 2,
+     "explicacao": "Cada aresta liga dois vértices, então conta 2 na soma dos graus."
+    },
+    {
+     "topico": "Conjuntos",
+     "pergunta": "Quantos subconjuntos tem o conjunto {a, b, c}?",
+     "alternativas": [
+      "3",
+      "6",
+      "8",
+      "9"
+     ],
+     "correta": 2,
+     "explicacao": "Um conjunto com n elementos tem 2ⁿ subconjuntos: 2³ = 8."
+    },
+    {
+     "topico": "Lógica",
+     "pergunta": "Qual é a negação de \"Todo aluno estuda\"?",
+     "alternativas": [
+      "Nenhum aluno estuda",
+      "Existe aluno que não estuda",
+      "Todo aluno não estuda",
+      "Algum aluno estuda"
+     ],
+     "correta": 1,
+     "explicacao": "A negação de \"para todo\" é \"existe um que não\"."
+    },
+    {
+     "topico": "Grafos",
+     "pergunta": "Quantas arestas tem o grafo completo com 4 vértices (K4)?",
+     "alternativas": [
+      "4",
+      "6",
+      "8",
+      "12"
+     ],
+     "correta": 1,
+     "explicacao": "Kn tem n·(n − 1) / 2 arestas: 4·3 / 2 = 6."
+    },
+    {
+     "topico": "Lógica",
+     "pergunta": "Se p é verdadeiro e q é falso, qual é o valor de p → q?",
+     "alternativas": [
+      "Verdadeiro",
+      "Falso",
+      "Indefinido",
+      "Depende de p"
+     ],
+     "correta": 1,
+     "explicacao": "A implicação só é falsa quando p é verdadeiro e q é falso."
+    },
+    {
+     "topico": "Grafos",
+     "pergunta": "Num grafo, a soma dos graus de todos os vértices é igual a...",
+     "alternativas": [
+      "|V|",
+      "|E|",
+      "2·|E|",
+      "|V| + |E|"
+     ],
+     "correta": 2,
+     "explicacao": "Cada aresta soma 1 no grau de cada uma das suas duas pontas: Σ graus = 2·|E|."
+    },
+    {
+     "topico": "Conjuntos",
+     "pergunta": "Se A = {1, 2, 3} e B = {2, 3, 4}, quanto é A ∩ B?",
+     "alternativas": [
+      "{1, 4}",
+      "{2, 3}",
+      "{1, 2, 3, 4}",
+      "{}"
+     ],
+     "correta": 1,
+     "explicacao": "A interseção tem os elementos que estão nos dois: 2 e 3."
+    },
+    {
+     "topico": "Lógica",
+     "pergunta": "Quando 'p → q' (se p então q) é falsa?",
+     "alternativas": [
+      "p falso e q falso",
+      "p falso e q verdadeiro",
+      "p verdadeiro e q falso",
+      "Nunca"
+     ],
+     "correta": 2,
+     "explicacao": "A implicação só é falsa quando a premissa é verdadeira e a conclusão é falsa."
+    }
+   ]
+  }
+ ]
+}

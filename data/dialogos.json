@@ -1,0 +1,3386 @@
+{
+ "versao": 1,
+ "personagens": {
+  "alex": {
+   "nome": "Alex",
+   "cor": "#457b9d",
+   "nome_editavel": true
+  },
+  "bia": {
+   "nome": "Bia",
+   "cor": "#e9a23b"
+  },
+  "rafa": {
+   "nome": "Rafa",
+   "cor": "#2a9d8f"
+  },
+  "tiago": {
+   "nome": "Tiago",
+   "cor": "#6c757d"
+  },
+  "lucia": {
+   "nome": "Dra. Lúcia",
+   "cor": "#6a994e"
+  },
+  "helena": {
+   "nome": "Profa. Helena",
+   "cor": "#b5523b"
+  },
+  "professor": {
+   "nome": "Professor",
+   "cor": "#457b9d"
+  },
+  "ricardo": {
+   "nome": "Prof. Ricardo",
+   "cor": "#457b9d"
+  },
+  "joao": {
+   "nome": "Prof. João",
+   "cor": "#2a9d8f"
+  },
+  "iara": {
+   "nome": "Iara",
+   "cor": "#9a8bd8"
+  },
+  "socorro": {
+   "nome": "Dona Socorro",
+   "cor": "#e76f51"
+  },
+  "mae": {
+   "nome": "Mãe",
+   "cor": "#e07a9f"
+  },
+  "turma": {
+   "nome": "Grupo da turma",
+   "cor": "#6c757d"
+  }
+ },
+ "variaveis_iniciais": {
+  "amizade_bia": 0.4,
+  "grupo_de_estudo": false,
+  "bia_ficou": true,
+  "tiago_ajudado": false,
+  "horas_sono": 8
+ },
+ "observacoes": [
+  "retrato = nome do arquivo em assets/personagens/retratos/<quem>_<retrato>.png",
+  "pensamento = true: mostrar o texto em itálico, com o nome \"Alex (pensando)\"",
+  "tratamento neutro \"(a)\": trocar pela escolha do jogador (ele/ela/elu) ao exibir",
+  "tipo \"celular\": mostrar no app Mensagens em vez da caixa de diálogo",
+  "\"{nome}\" no texto = nome escolhido pelo jogador"
+ ],
+ "cenas": [
+  {
+   "id": "chegada_pensamento",
+   "quadro_storyboard": 5,
+   "capitulo": 0,
+   "gatilho": "dia 1, ao descer do ônibus",
+   "tipo": "dialogo",
+   "cenario": "parada_onibus",
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Fortaleza, sete da manhã, e já tá esse sol...",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Primeira pessoa da família na faculdade. Mãe chorou no portão.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Ciência da Computação. Seis semanas até as provas.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Sem pressão... né?",
+     "pensamento": true
+    }
+   ]
+  },
+  {
+   "id": "bia_se_apresenta",
+   "quadro_storyboard": 7,
+   "capitulo": 0,
+   "gatilho": "dia 1, ao chegar no Bloco de Aulas",
+   "tipo": "dialogo",
+   "cenario": "passarela_meiodia",
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "Ei! Tu também tá perdido(a)? Esse campus parece um labirinto."
+    },
+    {
+     "quem": "alex",
+     "retrato": "surpreso",
+     "texto": "Tô procurando a sala de Cálculo. Bloco de Aulas, sala 12."
+    },
+    {
+     "quem": "bia",
+     "retrato": "feliz",
+     "texto": "A minha também! Sou a Bia. Vim de Quixadá, cheguei ontem de noite."
+    },
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "Bora achar juntos? Se a gente se perder, pelo menos se perde em dupla."
+    },
+    {
+     "quem": "alex",
+     "retrato": "feliz",
+     "texto": "Bora. Eu sou {nome}."
+    }
+   ],
+   "elenco": [
+    "alex"
+   ],
+   "escolha": {
+    "variavel": "bia",
+    "opcoes": [
+     {
+      "texto": "\"Bora! Dois perdidos acham o caminho mais rápido.\"",
+      "efeito": {
+       "amizade.bia": "+0.05"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "rindo",
+       "texto": "Gostei de ti. Vamos ser amigos, tá decidido."
+      }
+     },
+     {
+      "texto": "\"Acho que é por ali... vou indo.\"",
+      "efeito": {
+       "amizade.bia": "-0.05"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "neutro",
+       "texto": "Ah... tá. Te vejo na sala então!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "helena_primeira_aula",
+   "quadro_storyboard": 12,
+   "capitulo": 0,
+   "gatilho": "dia 1, início da aula de Cálculo I",
+   "tipo": "dialogo",
+   "cenario": "sala_de_aula",
+   "falas": [
+    {
+     "quem": "helena",
+     "retrato": "neutro",
+     "texto": "Bom dia. Eu sou a professora Helena, e esta é Cálculo I."
+    },
+    {
+     "quem": "helena",
+     "retrato": "neutro",
+     "texto": "Vocês já devem ter ouvido falar da \"maldição de Cálculo\". Metade da turma reprova, dizem."
+    },
+    {
+     "quem": "helena",
+     "retrato": "sorrindo",
+     "texto": "A maldição não existe. O que existe é gente que pula a base."
+    },
+    {
+     "quem": "helena",
+     "retrato": "neutro",
+     "texto": "Funções, depois limites, depois derivadas. Nessa ordem. Sem atalho."
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Anotado: não pular a base.",
+     "pensamento": true
+    }
+   ]
+  },
+  {
+   "id": "almoco_cantina",
+   "quadro_storyboard": 15,
+   "capitulo": 0,
+   "gatilho": "dia 1, ao chegar na cantina",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "falas": [
+    {
+     "quem": "socorro",
+     "retrato": "sorrindo",
+     "texto": "Chegaram os calouros! Hoje tem baião, frango e suco de cajá."
+    },
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "Cérebro não roda sem feijão! Bora almoçar."
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "R$ 15... a mesada é R$ 150 por semana. Dá pra fazer as contas.",
+     "pensamento": true
+    },
+    {
+     "quem": "socorro",
+     "retrato": "sorrindo",
+     "texto": "Coma direitinho, viu? Quem estuda de barriga vazia não guarda nada."
+    }
+   ]
+  },
+  {
+   "id": "hora_de_dormir",
+   "quadro_storyboard": 21,
+   "capitulo": 0,
+   "gatilho": "todas as noites, depois do Balanço",
+   "tipo": "dialogo",
+   "cenario": "quarto_noite",
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "Amanhã tem aula. Durmo agora?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "horas_sono",
+    "opcoes": [
+     {
+      "texto": "Dormir 8 h",
+      "efeito": {
+       "horas_sono": 8
+      }
+     },
+     {
+      "texto": "Estudar mais 1 h e dormir 6 h",
+      "efeito": {
+       "horas_sono": 6
+      }
+     },
+     {
+      "texto": "Virar a noite",
+      "efeito": {
+       "horas_sono": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rafa_monitoria",
+   "quadro_storyboard": 23,
+   "capitulo": 1,
+   "gatilho": "capítulo 1, primeira ida ao laboratório",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Opa, calouros! Eu sou o Rafa, do quinto semestre. Monitor de Lógica."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "Monitoria é terça e quinta, 16h, aqui no Lab 3. Não precisa ter vergonha de perguntar."
+    },
+    {
+     "quem": "alex",
+     "retrato": "surpreso",
+     "texto": "Qualquer dúvida mesmo?"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Qualquer uma. Eu já fui o calouro que não entendia nada. E repeti Cálculo, inclusive."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "Monitoria serve justamente pra tapar os buracos da base."
+    }
+   ]
+  },
+  {
+   "id": "tiago_provoca",
+   "quadro_storyboard": 24,
+   "capitulo": 1,
+   "gatilho": "logo depois de rafa_monitoria",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "falas": [
+    {
+     "quem": "tiago",
+     "retrato": "convencido",
+     "texto": "Monitoria? Eu programo desde os doze. Já sei tudo isso."
+    },
+    {
+     "quem": "tiago",
+     "retrato": "convencido",
+     "texto": "Dormir é perda de tempo. Ontem dormi quatro horas e tô ótimo."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "preocupado",
+     "texto": "Hm. Vamos ver como tu tá na Semana de Provas, Tiago."
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Quatro horas? Será que isso funciona mesmo?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "tiago",
+    "opcoes": [
+     {
+      "texto": "\"Então te vejo na monitoria. Pra ensinar a gente.\"",
+      "efeito": {
+       "tiago_aberto": true,
+       "amizade.tiago": "+0.08"
+      },
+      "resposta": [
+       {
+        "quem": "tiago",
+        "retrato": "surpreso",
+        "texto": "...Eu? Ensinar?"
+       },
+       {
+        "quem": "tiago",
+        "retrato": "sorrindo",
+        "texto": "Talvez. Se sobrar tempo."
+       }
+      ]
+     },
+     {
+      "texto": "\"Boa sorte com as quatro horas de sono.\"",
+      "efeito": {
+       "amizade.tiago": "-0.05"
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "convencido",
+       "texto": "Não preciso de sorte."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "aula_logica",
+   "quadro_storyboard": 25,
+   "capitulo": 1,
+   "gatilho": "dia 2, aula de Lógica (14:00)",
+   "tipo": "quadro",
+   "cenario": "sala_de_aula",
+   "professor": "ricardo",
+   "quadro": "while (true) {\n    estudar();\n}\n// e o sono?",
+   "falas": [
+    {
+     "quem": "ricardo",
+     "retrato": "rindo",
+     "texto": "Boa tarde, turma! Sou o Ricardo, de Lógica. Olhem esse código no quadro."
+    },
+    {
+     "quem": "ricardo",
+     "retrato": "sorrindo",
+     "texto": "Um laço infinito: estudar, estudar, estudar... nunca termina."
+    },
+    {
+     "quem": "ricardo",
+     "retrato": "rindo",
+     "texto": "Todo programa precisa de uma condição de parada. Vocês também."
+    }
+   ]
+  },
+  {
+   "id": "lenda_atalho",
+   "quadro_storyboard": 27,
+   "capitulo": 1,
+   "gatilho": "capítulo 1, primeiro dia com sol forte (12:00)",
+   "tipo": "balao_campus",
+   "cenario": null,
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "Ei, {nome}! Tá vendo aquele atalho pelo gramado?"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Corta caminho, mas é sol na cabeça. Quem pega ao meio-dia derrete."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "A passarela coberta demora mais, só que tu chega inteiro(a). Aperta R pra trocar a rota."
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "O caminho mais curto nem sempre é o melhor. Anotado.",
+     "pensamento": true
+    }
+   ]
+  },
+  {
+   "id": "primeiro_cansaco",
+   "quadro_storyboard": 28,
+   "capitulo": 1,
+   "gatilho": "sexta do capítulo 1, se dormiu menos de 6 h",
+   "tipo": "dialogo",
+   "cenario": "passarela_tarde",
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "Por que eu tô tão cansado(a)? É sexta e parece que eu corri uma maratona.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "Dormi pouco ontem... a energia tá caindo bem mais rápido.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Talvez dormir não seja perda de tempo, afinal.",
+     "pensamento": true
+    }
+   ]
+  },
+  {
+   "id": "novas_materias",
+   "quadro_storyboard": 31,
+   "capitulo": 2,
+   "gatilho": "dia 8, primeira aula (08:00)",
+   "tipo": "quadro",
+   "cenario": "sala_de_aula",
+   "professor": "joao",
+   "quadro": "Matemática Discreta · Introdução à Computação\n\n   (A) —— (B)\n    |  \\    |\n   (C) —— (D)\n\nG = (V, E)",
+   "falas": [
+    {
+     "quem": "joao",
+     "retrato": "sorrindo",
+     "texto": "Bom dia! Eu sou o João, de Introdução à Computação."
+    },
+    {
+     "quem": "joao",
+     "retrato": "rindo",
+     "texto": "A partir de hoje vocês têm duas matérias novas: a minha e Matemática Discreta."
+    },
+    {
+     "quem": "joao",
+     "retrato": "sorrindo",
+     "texto": "Vejam no quadro: um grafo. Pontos ligados por linhas. Parece simples, né?"
+    },
+    {
+     "quem": "joao",
+     "retrato": "neutro",
+     "texto": "O mapa do campus é um grafo. A rota que vocês fazem todo dia é um algoritmo. Bem-vindos."
+    }
+   ]
+  },
+  {
+   "id": "rafa_esquecimento",
+   "quadro_storyboard": 33,
+   "capitulo": 2,
+   "gatilho": "capítulo 2, primeira vez que um tópico cai abaixo de 50%",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "preocupado",
+     "texto": "{nome}, tu lembra daquilo que estudou semana passada?"
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Lembrava... agora tá meio apagado."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Normal! A memória cai com o tempo. É a curva do esquecimento."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "O truque é revisar no dia certo. Cada revisão faz a curva cair mais devagar."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "E dormir bem. Dormindo, o cérebro guarda o que tu estudou. Os flashcards ajudam muito."
+    }
+   ]
+  },
+  {
+   "id": "lenda_fantasma",
+   "quadro_storyboard": 37,
+   "capitulo": 2,
+   "gatilho": "capítulo 2, estudando na biblioteca depois das 21:00",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_noite",
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "Biblioteca a essa hora? Cuidado com o fantasma."
+    },
+    {
+     "quem": "alex",
+     "retrato": "surpreso",
+     "texto": "Que fantasma?"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "Um aluno de 2009. Virou noite aqui o semestre inteiro."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "preocupado",
+     "texto": "Dizem que ele ainda tá ali na mesa do canto, relendo o mesmo capítulo... porque nunca lembra o que leu."
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Sem sono, a matéria não fica. Entendi o recado.",
+     "pensamento": true
+    }
+   ]
+  },
+  {
+   "id": "bia_pede_material",
+   "quadro_storyboard": 38,
+   "capitulo": 2,
+   "gatilho": "capítulo 2, dia 15",
+   "tipo": "celular",
+   "cenario": null,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "{nome}... faltei de novo"
+    },
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "tô com saudade de casa, não consegui levantar"
+    },
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "me passa o material de Discreta?"
+    }
+   ],
+   "escolha": {
+    "variavel": "amizade_bia",
+    "opcoes": [
+     {
+      "texto": "Mando agora",
+      "efeito": {
+       "amizade_bia": "+0.1"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "feliz",
+       "texto": "tu é demais valeu mesmo"
+      }
+     },
+     {
+      "texto": "Depois eu mando",
+      "efeito": {},
+      "resposta": {
+       "quem": "bia",
+       "retrato": "triste",
+       "texto": "tá bom... sem problema"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "trabalho_em_dupla",
+   "quadro_storyboard": 39,
+   "capitulo": 2,
+   "gatilho": "capítulo 2, dia 18",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "feliz",
+     "texto": "Saiu o trabalho de Introdução! É em dupla. Bora fazer juntos?"
+    },
+    {
+     "quem": "alex",
+     "retrato": "feliz",
+     "texto": "Bora! Tu fica com a parte de história, eu com a de binário?"
+    },
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "Fechado. Se eu travar, tu me explica. Se tu travar, eu trago o café."
+    },
+    {
+     "quem": "bia",
+     "retrato": "sorrindo",
+     "texto": "Sério, obrigada. Estudar contigo rende mais."
+    }
+   ]
+  },
+  {
+   "id": "maldicao_calculo",
+   "quadro_storyboard": 41,
+   "capitulo": 2,
+   "gatilho": "capítulo 2, ao estudar Derivadas com Limites abaixo de 50%",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "Derivadas? Com limites desse jeito? Rapaz..."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "A maldição de Cálculo? Eu fui vítima. Pulei Limites e Derivadas desabou."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "Derivada é um limite. Se a base tá fraca, tudo em cima rende menos."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Volta um passo, revisa Limites e depois tenta de novo. Tu vai ver a diferença."
+    }
+   ]
+  },
+  {
+   "id": "campus_vivo",
+   "quadro_storyboard": 43,
+   "capitulo": 3,
+   "gatilho": "capítulo 3, balões aleatórios no campus",
+   "tipo": "balao_campus",
+   "cenario": null,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "feliz",
+     "texto": "Alex! Aqui!"
+    },
+    {
+     "quem": "tiago",
+     "retrato": "cansado",
+     "texto": "Virei a noite de novo. Tô de boa."
+    }
+   ]
+  },
+  {
+   "id": "bia_chama_biblioteca",
+   "quadro_storyboard": 44,
+   "capitulo": 3,
+   "gatilho": "capítulo 3, dia 24, 13:00",
+   "tipo": "celular",
+   "cenario": null,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "viu a lista de Discreta??"
+    },
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "tô na biblio com o Rafa e a Iara, bora estudar?"
+    },
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "traz água, tá 34°"
+    }
+   ],
+   "escolha": {
+    "variavel": "grupo_de_estudo",
+    "opcoes": [
+     {
+      "texto": "Vou!",
+      "efeito": {
+       "grupo_de_estudo": true,
+       "amizade_bia": "+0.2"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "feliz",
+       "texto": "ebaaa, guardei teu lugar!"
+      }
+     },
+     {
+      "texto": "Hoje não",
+      "efeito": {
+       "amizade_bia": "-0.1"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "triste",
+       "texto": "ah... beleza"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "lenda_arvore",
+   "quadro_storyboard": 46,
+   "capitulo": 3,
+   "gatilho": "capítulo 3, depois da primeira sessão do grupo de estudo",
+   "tipo": "dialogo",
+   "cenario": "praca_manha",
+   "falas": [
+    {
+     "quem": "iara",
+     "retrato": "neutro",
+     "texto": "Vocês conhecem a lenda da árvore da praça?"
+    },
+    {
+     "quem": "bia",
+     "retrato": "surpreso",
+     "texto": "Oxe, que lenda?"
+    },
+    {
+     "quem": "iara",
+     "retrato": "sorrindo",
+     "texto": "Dizem que quem senta embaixo dela com um amigo antes da prova, passa."
+    },
+    {
+     "quem": "iara",
+     "retrato": "neutro",
+     "texto": "Foi lá que eu conheci o pessoal do grupo. Eu não falava com ninguém no primeiro semestre."
+    },
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "Então tá decidido: antes da prova, todo mundo na árvore."
+    },
+    {
+     "quem": "alex",
+     "retrato": "feliz",
+     "texto": "Acho que a lenda é sobre estudar junto, não sobre a árvore.",
+     "pensamento": true
+    }
+   ]
+  },
+  {
+   "id": "bia_vai_trancar",
+   "quadro_storyboard": 48,
+   "capitulo": 3,
+   "gatilho": "capítulo 3, dia 32, à noite na praça",
+   "tipo": "dialogo",
+   "cenario": "praca_noite",
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "triste",
+     "texto": "{nome}... posso te contar uma coisa?"
+    },
+    {
+     "quem": "bia",
+     "retrato": "triste",
+     "texto": "Acho que vou trancar o curso."
+    },
+    {
+     "quem": "alex",
+     "retrato": "surpreso",
+     "texto": "Trancar? Por quê?"
+    },
+    {
+     "quem": "bia",
+     "retrato": "triste",
+     "texto": "Saudade de casa. O dinheiro tá curto. E eu não entendo nada de Discreta."
+    },
+    {
+     "quem": "bia",
+     "retrato": "preocupado",
+     "texto": "Todo mundo parece que sabe o que tá fazendo. Menos eu."
+    }
+   ],
+   "escolha": {
+    "variavel": "bia_ficou",
+    "opcoes": [
+     {
+      "texto": "Vamos no NAMI juntos?",
+      "efeito": {
+       "bia_ficou": true
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "preocupado",
+       "texto": "...Tu vai comigo mesmo? Tá bom."
+      }
+     },
+     {
+      "texto": "Agora não dá, tenho prova amanhã.",
+      "efeito": {
+       "bia_ficou": false
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "triste",
+       "texto": "Ah. Tá. Boa prova."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "nami_lucia",
+   "quadro_storyboard": 49,
+   "capitulo": 3,
+   "gatilho": "dia seguinte, se bia_ficou = true",
+   "tipo": "dialogo",
+   "cenario": "nami",
+   "falas": [
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Que bom que vocês vieram. Pedir ajuda não é desistir."
+    },
+    {
+     "quem": "bia",
+     "retrato": "preocupado",
+     "texto": "Eu achei que era frescura minha..."
+    },
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Não é. Saudade, pressão, dinheiro curto: isso pesa em muita gente no primeiro semestre."
+    },
+    {
+     "quem": "lucia",
+     "retrato": "neutro",
+     "texto": "A gente vai montar um plano juntas. E tu, {nome}, foi uma ótima companhia hoje."
+    },
+    {
+     "quem": "bia",
+     "retrato": "sorrindo",
+     "texto": "Obrigada por vir comigo."
+    }
+   ]
+  },
+  {
+   "id": "tiago_desaba",
+   "quadro_storyboard": 54,
+   "capitulo": 4,
+   "gatilho": "capítulo 4, dia 38, laboratório à noite",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "falas": [
+    {
+     "quem": "tiago",
+     "retrato": "cansado",
+     "texto": "Virei duas noites... e não lembro de nada."
+    },
+    {
+     "quem": "tiago",
+     "retrato": "preocupado",
+     "texto": "Eu sabia Lógica. Juro que sabia. Olhei a prova antiga e deu branco."
+    },
+    {
+     "quem": "tiago",
+     "retrato": "cansado",
+     "texto": "Todo mundo achando que eu sou o bom da turma..."
+    },
+    {
+     "quem": "tiago",
+     "retrato": "triste",
+     "texto": "Tu foi o(a) único(a) que perguntou se eu tava bem. Lembra?",
+     "se": {
+      "tiago_aberto": true
+     }
+    }
+   ],
+   "escolha": {
+    "variavel": "tiago_ajudado",
+    "opcoes": [
+     {
+      "texto": "Chamar Tiago para o grupo de estudo",
+      "efeito": {
+       "tiago_ajudado": true
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "sorrindo",
+       "texto": "...Valeu. Sério."
+      }
+     },
+     {
+      "texto": "Focar no meu estudo",
+      "efeito": {
+       "tiago_ajudado": false
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "preocupado",
+       "texto": "Tranquilo. Eu dou um jeito."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ultima_noite",
+   "quadro_storyboard": 56,
+   "capitulo": 4,
+   "gatilho": "noite antes da última prova",
+   "tipo": "dialogo",
+   "cenario": "quarto_noite",
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "Última prova amanhã.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Seis semanas atrás eu nem sabia onde ficava o Bloco de Aulas.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Dormir agora ou estudar mais um pouco?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "horas_sono",
+    "opcoes": [
+     {
+      "texto": "Dormir 8 h",
+      "efeito": {
+       "horas_sono": 8
+      }
+     },
+     {
+      "texto": "Virar a noite",
+      "efeito": {
+       "horas_sono": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "final_equilibrio",
+   "quadro_storyboard": 59,
+   "capitulo": 5,
+   "gatilho": "final: passou em todas e saúde média ≥ 65",
+   "tipo": "dialogo",
+   "cenario": "praca_por_do_sol",
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "A gente passou!! Todas, {nome}! TODAS!"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "Eu disse que a maldição não existia."
+    },
+    {
+     "quem": "bia",
+     "retrato": "feliz",
+     "texto": "E olha pra gente: inteiros, dormidos, alimentados."
+    },
+    {
+     "quem": "iara",
+     "retrato": "sorrindo",
+     "texto": "E eu achei um grupo. A lenda da árvore era verdade.",
+     "se": {
+      "iara_no_grupo": true
+     }
+    },
+    {
+     "quem": "tiago",
+     "retrato": "sorrindo",
+     "texto": "Até eu passei. Graças a vocês.",
+     "se": {
+      "tiago_ajudado": true
+     }
+    },
+    {
+     "quem": "alex",
+     "retrato": "feliz",
+     "texto": "Dá pra fazer isso mais sete vezes.",
+     "pensamento": true
+    }
+   ],
+   "elenco": [
+    "alex",
+    "bia",
+    "rafa"
+   ]
+  },
+  {
+   "id": "final_quase_la",
+   "quadro_storyboard": 61,
+   "capitulo": 5,
+   "gatilho": "final: reprovou em 1 disciplina",
+   "tipo": "dialogo",
+   "cenario": "praca_tarde",
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Ficou uma, né? Eu sei como é."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Eu também reprovei em Cálculo. Semestre que vem tu consegue."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "E agora tu sabe estudar. Isso ninguém tira de ti."
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Uma matéria. Não o semestre inteiro.",
+     "pensamento": true
+    }
+   ],
+   "elenco": [
+    "alex",
+    "rafa"
+   ]
+  },
+  {
+   "id": "final_bateria_baixa",
+   "quadro_storyboard": 62,
+   "capitulo": 5,
+   "gatilho": "final: passou em todas, saúde média < 40",
+   "tipo": "celular",
+   "cenario": "onibus_interior",
+   "falas": [
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Parabéns pelas notas!"
+    },
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Agora descansa, tá? O corpo também passou por esse semestre."
+    }
+   ]
+  },
+  {
+   "id": "final_recomeco",
+   "quadro_storyboard": 63,
+   "capitulo": 5,
+   "gatilho": "final: reprovou em 2 ou mais",
+   "tipo": "dialogo",
+   "cenario": "nami",
+   "falas": [
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Reprovar não é o fim."
+    },
+    {
+     "quem": "lucia",
+     "retrato": "neutro",
+     "texto": "Quase todo mundo que chega aqui acha que é o único. Não é."
+    },
+    {
+     "quem": "bia",
+     "retrato": "sorrindo",
+     "texto": "Eu fico contigo no próximo semestre."
+    },
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Vamos montar um novo plano juntos. Com sono, comida e ajuda."
+    }
+   ],
+   "elenco": [
+    "alex",
+    "bia",
+    "lucia"
+   ]
+  },
+  {
+   "id": "noite_de_prova",
+   "quadro_storyboard": 21,
+   "capitulo": 4,
+   "gatilho": "noite depois de uma prova (Semana de Provas)",
+   "tipo": "dialogo",
+   "cenario": "quarto_noite",
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "Uma prova a menos.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Amanhã tem outra. Durmo agora?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "horas_sono",
+    "opcoes": [
+     {
+      "texto": "Dormir 8 h",
+      "efeito": {
+       "horas_sono": 8
+      }
+     },
+     {
+      "texto": "Estudar mais 1 h e dormir 6 h",
+      "efeito": {
+       "horas_sono": 6
+      }
+     },
+     {
+      "texto": "Virar a noite",
+      "efeito": {
+       "horas_sono": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mae_primeiro_dia",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "dia 1, à noite (antes do Balanço)",
+   "tipo": "celular",
+   "cenario": null,
+   "falas": [
+    {
+     "quem": "mae",
+     "retrato": "neutro",
+     "texto": "e aí meu amor, como foi o primeiro dia??"
+    },
+    {
+     "quem": "mae",
+     "retrato": "neutro",
+     "texto": "tua vó mandou dizer que tá rezando por ti"
+    }
+   ],
+   "escolha": {
+    "variavel": "mae",
+    "opcoes": [
+     {
+      "texto": "Foi massa, mãe! Fiz amizade já",
+      "efeito": {},
+      "resposta": {
+       "quem": "mae",
+       "retrato": "neutro",
+       "texto": "que alegria! come direito e dorme cedo, viu?"
+      }
+     },
+     {
+      "texto": "Foi puxado... mas vou dar conta",
+      "efeito": {},
+      "resposta": {
+       "quem": "mae",
+       "retrato": "neutro",
+       "texto": "vai sim. não precisa dar conta de tudo sozinho(a), tá?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "socorro_capitulo2",
+   "quadro_storyboard": null,
+   "capitulo": 2,
+   "gatilho": "capítulo 2, primeiro almoço (dia 8 em diante)",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "falas": [
+    {
+     "quem": "socorro",
+     "retrato": "sorrindo",
+     "texto": "Ô {nome}! Sumido(a), hein? Ontem vi tu comendo um salgado em pé."
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "É que tá corrido, Dona Socorro..."
+    },
+    {
+     "quem": "socorro",
+     "retrato": "neutro",
+     "texto": "Menino(a), cérebro não roda sem feijão. Senta e come direito."
+    },
+    {
+     "quem": "socorro",
+     "retrato": "sorrindo",
+     "texto": "Na Semana de Provas eu faço desconto pra quem estuda. Mas só pra quem almoça!"
+    }
+   ]
+  },
+  {
+   "id": "rafa_cansado",
+   "quadro_storyboard": null,
+   "capitulo": 2,
+   "gatilho": "monitoria, depois de 4 monitorias",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "cansado",
+     "texto": "Ei, {nome}... foi mal, tô meio lento hoje."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "cansado",
+     "texto": "Dei monitoria, refiz lista dos outros, ajudei três turmas essa semana. Dormi umas cinco horas."
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "Rafa, tu fala pra gente dormir e tu não dorme?"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "Pois é. Eu sou bom em dar conselho, péssimo em seguir."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Vou aprender a dizer não de vez em quando. Valeu por perguntar."
+    }
+   ],
+   "escolha": {
+    "variavel": "rafa",
+    "opcoes": [
+     {
+      "texto": "Rafa, hoje tu vai pra casa dormir. Eu me viro.",
+      "efeito": {
+       "rafa_descansa": true,
+       "amizade.rafa": "+0.1"
+      },
+      "resposta": {
+       "quem": "rafa",
+       "retrato": "sorrindo",
+       "texto": "...Tá certo. Calouro(a) mandando no monitor. Gostei."
+      }
+     },
+     {
+      "texto": "Então me explica só mais essa?",
+      "efeito": {
+       "estudo": "+0.04"
+      },
+      "resposta": {
+       "quem": "rafa",
+       "retrato": "cansado",
+       "texto": "Claro... claro. Bora."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "iara_apresenta",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "capítulo 3, começo do primeiro grupo de estudo",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "feliz",
+     "texto": "{nome}, essa é a Iara! Ela é a melhor da turma em Discreta."
+    },
+    {
+     "quem": "iara",
+     "retrato": "preocupado",
+     "texto": "Eu não sou a melhor... só gosto de grafos."
+    },
+    {
+     "quem": "iara",
+     "retrato": "neutro",
+     "texto": "Se quiser, eu explico a parte de grau dos vértices. É mais fácil do que parece."
+    },
+    {
+     "quem": "alex",
+     "retrato": "feliz",
+     "texto": "Quero sim! Discreta tá me matando."
+    },
+    {
+     "quem": "iara",
+     "retrato": "sorrindo",
+     "texto": "Então vem sempre. Estudar junto rende mais."
+    }
+   ],
+   "elenco": [
+    "alex",
+    "bia"
+   ]
+  },
+  {
+   "id": "helena_elogio",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "aula de Cálculo, com Cálculo acima de 60%",
+   "tipo": "dialogo",
+   "cenario": "sala_de_aula",
+   "falas": [
+    {
+     "quem": "helena",
+     "retrato": "sorrindo",
+     "texto": "{nome}, fica um minutinho."
+    },
+    {
+     "quem": "helena",
+     "retrato": "neutro",
+     "texto": "Corrigi a sua lista. Você não pulou a base, dá pra ver."
+    },
+    {
+     "quem": "helena",
+     "retrato": "sorrindo",
+     "texto": "É assim que se quebra a maldição. Continue desse jeito."
+    }
+   ]
+  },
+  {
+   "id": "mae_meio_semestre",
+   "quadro_storyboard": null,
+   "capitulo": 2,
+   "gatilho": "dia 21, à noite",
+   "tipo": "celular",
+   "cenario": null,
+   "falas": [
+    {
+     "quem": "mae",
+     "retrato": "neutro",
+     "texto": "meu amor, tua tia perguntou se tu já é engenheiro(a) de computador kkkk"
+    },
+    {
+     "quem": "mae",
+     "retrato": "neutro",
+     "texto": "tô com saudade. tá se cuidando?"
+    }
+   ],
+   "escolha": {
+    "variavel": "mae",
+    "opcoes": [
+     {
+      "texto": "Tô sim, mãe. Dormindo e comendo",
+      "efeito": {},
+      "resposta": {
+       "quem": "mae",
+       "retrato": "neutro",
+       "texto": "orgulho de ti"
+      }
+     },
+     {
+      "texto": "Mais ou menos... tá pesado",
+      "efeito": {},
+      "resposta": {
+       "quem": "mae",
+       "retrato": "neutro",
+       "texto": "pede ajuda, viu? lá tem aquele NAMI. tu não tá sozinho(a)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "vespera_provas",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "dia 35, à noite",
+   "tipo": "celular",
+   "cenario": null,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "amanhã começa a semana de provas"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "dica de veterano: dorme. sério. dorme."
+    },
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "e almoça! a dona socorro prometeu desconto"
+    }
+   ]
+  },
+  {
+   "id": "int_almoco_prato",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de almoco",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "almoco",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "socorro",
+     "retrato": "sorrindo",
+     "texto": "Chegou meu cliente preferido! Hoje tem baião de dois, frango e suco de cajá."
+    },
+    {
+     "quem": "socorro",
+     "retrato": "neutro",
+     "texto": "O que vai ser?"
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "PF completo (R$ 15)",
+      "efeito": {},
+      "resposta": {
+       "quem": "socorro",
+       "retrato": "sorrindo",
+       "texto": "Isso! Comida de verdade. Vai estudar feito gente grande."
+      }
+     },
+     {
+      "texto": "Só um salgado pra economizar (R$ 7)",
+      "efeito": {
+       "status.nutricao": "-25",
+       "dinheiro": "+8"
+      },
+      "resposta": {
+       "quem": "socorro",
+       "retrato": "preocupado",
+       "texto": "Hmm... às três da tarde tu vai sentir. Amanhã eu quero ver prato cheio!"
+      }
+     },
+     {
+      "texto": "Tapioca de queijo (R$ 6)",
+      "efeito": {
+       "status.nutricao": "-12",
+       "dinheiro": "+9",
+       "status.estresse": "-2"
+      },
+      "resposta": {
+       "quem": "socorro",
+       "retrato": "sorrindo",
+       "texto": "Tapioca também é comida. Mas não vale todo dia, viu?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_almoco_mesa",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de almoco",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "almoco",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Bandeja na mão. Agora... sentar onde?",
+     "pensamento": true
+    },
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "{nome}! Aqui! Guardei lugar!"
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "E o Tiago tá sozinho naquela mesa com o notebook.",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Sentar com a Bia",
+      "efeito": {
+       "amizade.bia": "+0.05",
+       "status.estresse": "-4"
+      },
+      "resposta": [
+       {
+        "quem": "bia",
+        "retrato": "rindo",
+        "texto": "Tu viu a cara da professora quando o celular do menino tocou? Eu quase morri."
+       },
+       {
+        "quem": "alex",
+        "retrato": "feliz",
+        "texto": "Rir no almoço devia contar como pausa."
+       }
+      ]
+     },
+     {
+      "texto": "Sentar com o Tiago",
+      "efeito": {
+       "amizade.tiago": "+0.08"
+      },
+      "resposta": [
+       {
+        "quem": "tiago",
+        "retrato": "neutro",
+        "texto": "Pode sentar. Tô revisando, mas pode."
+       },
+       {
+        "quem": "tiago",
+        "retrato": "sorrindo",
+        "texto": "...Valeu por sentar aqui. Ninguém senta."
+       }
+      ]
+     },
+     {
+      "texto": "Comer rápido e voltar a estudar",
+      "efeito": {
+       "estudo": "+0.03",
+       "status.estresse": "+3"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "cansado",
+       "texto": "Dez minutos pra comer. Eficiência máxima... ou não.",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_almoco_fila",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de almoco",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "almoco",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "A fila da cantina tá dando a volta no corredor.",
+     "pensamento": true
+    },
+    {
+     "quem": "tiago",
+     "retrato": "convencido",
+     "texto": "Eu vou na máquina de salgadinho. Comida é perda de tempo."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Esperar na fila",
+      "efeito": {
+       "status.estresse": "+2"
+      },
+      "resposta": [
+       {
+        "quem": "socorro",
+        "retrato": "sorrindo",
+        "texto": "Paciência é virtude! Toma, coloquei mais feijão pra tu."
+       },
+       {
+        "quem": "alex",
+        "retrato": "feliz",
+        "texto": "Valeu a espera.",
+        "pensamento": true
+       }
+      ]
+     },
+     {
+      "texto": "Ir com o Tiago na máquina",
+      "efeito": {
+       "status.nutricao": "-20",
+       "dinheiro": "+9",
+       "amizade.tiago": "+0.04"
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "rindo",
+       "texto": "Viu? Dois minutos. Ganhamos vinte minutos de estudo."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_almoco_socorro2",
+   "quadro_storyboard": null,
+   "capitulo": 2,
+   "gatilho": "interação: começo de almoco",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "almoco",
+   "capitulo_min": 2,
+   "falas": [
+    {
+     "quem": "socorro",
+     "retrato": "preocupado",
+     "texto": "Tu tá com uma cara cansada, {nome}. Tá dormindo direito?"
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Tô sim, Dona Socorro",
+      "efeito": {
+       "status.estresse": "-2"
+      },
+      "resposta": {
+       "quem": "socorro",
+       "retrato": "sorrindo",
+       "texto": "Acredito... mas leva essa banana pra tarde, por garantia."
+      }
+     },
+     {
+      "texto": "Não muito... muita coisa pra estudar",
+      "efeito": {
+       "status.estresse": "-5"
+      },
+      "resposta": [
+       {
+        "quem": "socorro",
+        "retrato": "neutro",
+        "texto": "Meu filho estudou aqui. Passou de tanto dormir cedo, sabia?"
+       },
+       {
+        "quem": "socorro",
+        "retrato": "sorrindo",
+        "texto": "Cabeça cansada não guarda nada. Vai por mim."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_lanche_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de lanche",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "lanche",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "socorro",
+     "retrato": "neutro",
+     "texto": "Lanche rapidinho? Tenho coxinha, pão de queijo e fruta."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Coxinha",
+      "efeito": {
+       "status.energia": "+3"
+      },
+      "resposta": {
+       "quem": "socorro",
+       "retrato": "sorrindo",
+       "texto": "Quentinha!"
+      }
+     },
+     {
+      "texto": "Fruta (mais saudável)",
+      "efeito": {
+       "status.nutricao": "+5",
+       "status.hidratacao": "+5"
+      },
+      "resposta": {
+       "quem": "socorro",
+       "retrato": "sorrindo",
+       "texto": "Isso que é escolha de quem vai passar em Cálculo!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_lanche_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de lanche",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "lanche",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "feliz",
+     "texto": "Divide um pão de queijo comigo? Tô sem trocado."
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Cinco reais faz falta no fim da semana...",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Pagar pra ela",
+      "efeito": {
+       "dinheiro": "-4",
+       "amizade.bia": "+0.06"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "rindo",
+       "texto": "Te devo uma! Juro que pago... um dia."
+      }
+     },
+     {
+      "texto": "Hoje não dá",
+      "efeito": {},
+      "resposta": {
+       "quem": "bia",
+       "retrato": "neutro",
+       "texto": "De boa, eu também tô contando moeda."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_jantar_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de jantar",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "jantar",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "Jantar sozinho(a) na cantina quase vazia.",
+     "pensamento": true
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Chegou mensagem da mãe: 'jantou?'",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Mandar foto do prato pra mãe",
+      "efeito": {
+       "status.estresse": "-5"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Ela respondeu com cinco corações. Saudade.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Comer olhando a lista de exercícios",
+      "efeito": {
+       "estudo": "+0.03",
+       "status.estresse": "+2"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "cansado",
+       "texto": "Arroz com integral. Combinação estranha.",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_jantar_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de jantar",
+   "tipo": "dialogo",
+   "cenario": "cantina",
+   "atividade": "jantar",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Opa! Janta com a gente? A turma do quinto semestre tá ali."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "A gente tá contando história de prova perdida. Tu vai gostar."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Bora!",
+      "efeito": {
+       "amizade.rafa": "+0.06",
+       "status.estresse": "-6"
+      },
+      "resposta": [
+       {
+        "quem": "rafa",
+        "retrato": "rindo",
+        "texto": "Então: em 2024 eu dormi na prova de Física. Literalmente."
+       },
+       {
+        "quem": "alex",
+        "retrato": "feliz",
+        "texto": "Saber que os veteranos também erraram alivia.",
+        "pensamento": true
+       }
+      ]
+     },
+     {
+      "texto": "Hoje eu vou pra casa cedo",
+      "efeito": {
+       "status.sono": "+3"
+      },
+      "resposta": {
+       "quem": "rafa",
+       "retrato": "sorrindo",
+       "texto": "Boa! Dormir cedo é o maior hack do curso."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_bebedouro_sagrado",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de bebedouro",
+   "tipo": "dialogo",
+   "cenario": "passarela_meiodia",
+   "atividade": "bebedouro",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "rindo",
+     "texto": "Tu sabia que esse é o bebedouro sagrado?"
+    },
+    {
+     "quem": "alex",
+     "retrato": "surpreso",
+     "texto": "Sagrado?"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "Os veteranos dizem que ele dá sorte. Na verdade é o único no caminho coberto. Quem passa aqui não desidrata."
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "Lenda útil, né? Rota saudável + água = sorte."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Encher a garrafa toda",
+      "efeito": {
+       "status.hidratacao": "+10"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Garrafa cheia pro resto da tarde.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Só um gole rápido",
+      "efeito": {},
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Já tá bom. Bora.",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_bebedouro_iara",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de bebedouro",
+   "tipo": "dialogo",
+   "cenario": "passarela_tarde",
+   "atividade": "bebedouro",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "iara",
+     "retrato": "preocupado",
+     "texto": "Ah... oi. Pode ir primeiro."
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "É a menina quieta da turma. Iara, eu acho.",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Puxar conversa",
+      "efeito": {
+       "amizade.iara": "+0.08"
+      },
+      "resposta": [
+       {
+        "quem": "alex",
+        "retrato": "feliz",
+        "texto": "Tu entendeu a aula de Discreta? Eu fiquei boiando."
+       },
+       {
+        "quem": "iara",
+        "retrato": "sorrindo",
+        "texto": "Grafo é só ponto e linha... se quiser eu te mostro um dia."
+       }
+      ]
+     },
+     {
+      "texto": "Sorrir e seguir",
+      "efeito": {},
+      "resposta": {
+       "quem": "iara",
+       "retrato": "neutro",
+       "texto": "..."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_bebedouro_calor",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de bebedouro",
+   "tipo": "dialogo",
+   "cenario": "passarela_meiodia",
+   "atividade": "bebedouro",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "34 graus. A água do bebedouro parece ouro.",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Molhar o rosto também",
+      "efeito": {
+       "status.hidratacao": "+5",
+       "status.estresse": "-3"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Renascido(a).",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Beber e sair correndo",
+      "efeito": {},
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Sem tempo, irmão.",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_pausa_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de pausa",
+   "tipo": "dialogo",
+   "cenario": "praca_tarde",
+   "atividade": "pausa",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Meia hora livre na convivência. O que fazer?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Fazer a respiração 4-4-6",
+      "efeito": {
+       "minijogo": "respiracao"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Inspira... segura... solta.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Ouvir música deitado(a) na grama",
+      "efeito": {
+       "status.estresse": "-6"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Cinco músicas e o mundo parece mais leve.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Conversar com a Bia",
+      "efeito": {
+       "amizade.bia": "+0.05",
+       "status.estresse": "-4"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "rindo",
+       "texto": "Pausa contigo é a melhor parte do dia!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_pausa_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de pausa",
+   "tipo": "dialogo",
+   "cenario": "praca_tarde",
+   "atividade": "pausa",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "tiago",
+     "retrato": "cansado",
+     "texto": "Tu também fugiu da biblioteca?"
+    },
+    {
+     "quem": "tiago",
+     "retrato": "neutro",
+     "texto": "Eu só tô aqui porque meu olho tava tremendo."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Tiago, tu tá dormindo quanto?",
+      "efeito": {
+       "amizade.tiago": "+0.08",
+       "tiago_aberto": true
+      },
+      "resposta": [
+       {
+        "quem": "tiago",
+        "retrato": "preocupado",
+        "texto": "...Umas quatro horas. Às vezes três."
+       },
+       {
+        "quem": "tiago",
+        "retrato": "neutro",
+        "texto": "Não conta pra ninguém, tá?"
+       }
+      ]
+     },
+     {
+      "texto": "Só ficar em silêncio junto",
+      "efeito": {
+       "status.estresse": "-4"
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "sorrindo",
+       "texto": "...Isso é bom, até."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_pausa_3",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de pausa",
+   "tipo": "dialogo",
+   "cenario": "praca_manha",
+   "atividade": "pausa",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "A árvore da praça faz uma sombra boa.",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Fechar os olhos e respirar",
+      "efeito": {
+       "minijogo": "respiracao"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Só respirar. Nada mais.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Ligar pra mãe",
+      "efeito": {
+       "status.estresse": "-7"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Ela contou do cachorro do vizinho por dez minutos. Perfeito.",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_cochilo_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de cochilo",
+   "tipo": "dialogo",
+   "cenario": "praca_tarde",
+   "atividade": "cochilo",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "cansado",
+     "texto": "O alarme tocou... mais cinco minutinhos?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Levantar agora",
+      "efeito": {},
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Levantei. Herói(na).",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Mais cinco minutos",
+      "efeito": {
+       "status.sono": "+6",
+       "status.estresse": "+4",
+       "foco": 0.9
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "preocupado",
+       "texto": "Cinco viraram quinze. Atrasei.",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_cochilo_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de cochilo",
+   "tipo": "dialogo",
+   "cenario": "praca_manha",
+   "atividade": "cochilo",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "rindo",
+     "texto": "Tava babando no banco, {nome}! Kkkkk"
+    },
+    {
+     "quem": "alex",
+     "retrato": "surpreso",
+     "texto": "Eu dormi?!"
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Rir junto",
+      "efeito": {
+       "amizade.bia": "+0.03",
+       "status.estresse": "-3"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "feliz",
+       "texto": "Relaxa, eu tirei foto mas não posto. Talvez."
+      }
+     },
+     {
+      "texto": "Fingir que tava meditando",
+      "efeito": {},
+      "resposta": {
+       "quem": "bia",
+       "retrato": "rindo",
+       "texto": "Meditação com ronco, nova técnica."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_nami_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de nami",
+   "tipo": "dialogo",
+   "cenario": "nami",
+   "atividade": "nami",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Oi, {nome}. Senta. O que tá pesando hoje?"
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "As provas",
+      "efeito": {
+       "status.estresse": "-6"
+      },
+      "resposta": [
+       {
+        "quem": "lucia",
+        "retrato": "neutro",
+        "texto": "A prova mede um dia. Não mede quem você é."
+       },
+       {
+        "quem": "lucia",
+        "retrato": "sorrindo",
+        "texto": "Vamos dividir o estudo em pedaços pequenos? Pedaço pequeno a gente consegue."
+       }
+      ]
+     },
+     {
+      "texto": "Saudade de casa",
+      "efeito": {
+       "status.estresse": "-8"
+      },
+      "resposta": [
+       {
+        "quem": "lucia",
+        "retrato": "sorrindo",
+        "texto": "Saudade é sinal de que você tem pra onde voltar. Isso é bom."
+       },
+       {
+        "quem": "lucia",
+        "retrato": "neutro",
+        "texto": "Que tal combinar uma ligação por dia com a sua família?"
+       }
+      ]
+     },
+     {
+      "texto": "Não sei explicar",
+      "efeito": {
+       "status.estresse": "-5"
+      },
+      "resposta": [
+       {
+        "quem": "lucia",
+        "retrato": "sorrindo",
+        "texto": "Tudo bem não saber. A gente descobre junto."
+       },
+       {
+        "quem": "lucia",
+        "retrato": "neutro",
+        "texto": "Só de vir aqui você já fez muito hoje."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_nami_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de nami",
+   "tipo": "dialogo",
+   "cenario": "nami",
+   "atividade": "nami",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "lucia",
+     "retrato": "sorrindo",
+     "texto": "Que bom te ver de novo. Como foi a semana?"
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Melhor! Tô dormindo mais",
+      "efeito": {
+       "status.estresse": "-6"
+      },
+      "resposta": {
+       "quem": "lucia",
+       "retrato": "sorrindo",
+       "texto": "Dá pra ver no seu rosto. Continue assim."
+      }
+     },
+     {
+      "texto": "Pior... muita coisa ao mesmo tempo",
+      "efeito": {
+       "status.estresse": "-8"
+      },
+      "resposta": [
+       {
+        "quem": "lucia",
+        "retrato": "neutro",
+        "texto": "Vamos fazer uma lista: o que é urgente e o que pode esperar."
+       },
+       {
+        "quem": "lucia",
+        "retrato": "sorrindo",
+        "texto": "Prioridade é um superpoder. Os veteranos chamam de heap, né?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_monitoria_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de monitoria",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "atividade": "monitoria",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "sorrindo",
+     "texto": "E aí, {nome}! Qual é a dúvida de hoje?"
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Voltar na base (pré-requisito)",
+      "efeito": {
+       "estudo": "+0.05"
+      },
+      "resposta": [
+       {
+        "quem": "rafa",
+        "retrato": "sorrindo",
+        "texto": "Boa escolha. Quem arruma a base estuda o resto em metade do tempo."
+       },
+       {
+        "quem": "rafa",
+        "retrato": "neutro",
+        "texto": "Olha: esse aqui depende daquele. Vamos do começo."
+       }
+      ]
+     },
+     {
+      "texto": "Um exercício da lista",
+      "efeito": {
+       "estudo": "+0.04",
+       "foco": 1.15
+      },
+      "resposta": {
+       "quem": "rafa",
+       "retrato": "rindo",
+       "texto": "Exercício é onde a gente descobre o que não sabia. Bora."
+      }
+     },
+     {
+      "texto": "Só ouvir a explicação dos outros",
+      "efeito": {
+       "estudo": "+0.02",
+       "amizade.rafa": "+0.03"
+      },
+      "resposta": {
+       "quem": "rafa",
+       "retrato": "sorrindo",
+       "texto": "Ouvir também vale. Mas da próxima traz uma pergunta, hein!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_monitoria_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de monitoria",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "atividade": "monitoria",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "preocupado",
+     "texto": "Hoje tá lotado. Tem uns dez esperando."
+    },
+    {
+     "quem": "tiago",
+     "retrato": "convencido",
+     "texto": "Eu não preciso, só vim carregar o notebook."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Esperar a vez",
+      "efeito": {
+       "estudo": "+0.04"
+      },
+      "resposta": {
+       "quem": "rafa",
+       "retrato": "sorrindo",
+       "texto": "Valeu a paciência! Agora sim, tua vez."
+      }
+     },
+     {
+      "texto": "Explicar pro colega do lado enquanto espera",
+      "efeito": {
+       "estudo": "+0.05",
+       "status.energia": "-3"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Explicando pra ele eu entendi melhor que ele.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Chamar o Tiago pra tirar dúvida junto",
+      "efeito": {
+       "amizade.tiago": "+0.06",
+       "tiago_aberto": true
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "neutro",
+       "texto": "...Tá. Mas só porque eu tô sem tomada."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_grupo_1",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "interação: começo de grupo",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "atividade": "grupo",
+   "capitulo_min": 3,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "feliz",
+     "texto": "Grupo reunido! Quem explica o quê hoje?"
+    },
+    {
+     "quem": "iara",
+     "retrato": "neutro",
+     "texto": "Eu posso fazer Discreta."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Eu explico uma parte pra Bia",
+      "efeito": {
+       "amizade.bia": "+0.06",
+       "estudo": "+0.04"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "rindo",
+       "texto": "Ahhh, agora entendi! Tu explica melhor que o professor."
+      }
+     },
+     {
+      "texto": "Pedir ajuda pra Iara",
+      "efeito": {
+       "amizade.iara": "+0.08",
+       "estudo": "+0.05"
+      },
+      "resposta": {
+       "quem": "iara",
+       "retrato": "sorrindo",
+       "texto": "Olha, grau do vértice é só contar as linhas. Fácil, né?"
+      }
+     },
+     {
+      "texto": "Chamar o Tiago pro grupo",
+      "efeito": {
+       "amizade.tiago": "+0.08",
+       "tiago_aberto": true
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "neutro",
+       "texto": "...Grupo de estudo? Tá. Mas eu fico com a parte difícil."
+      }
+     }
+    ]
+   },
+   "elenco": [
+    "bia",
+    "iara"
+   ]
+  },
+  {
+   "id": "int_grupo_2",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "interação: começo de grupo",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "atividade": "grupo",
+   "capitulo_min": 3,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "preocupado",
+     "texto": "Gente... eu tô perdida em tudo."
+    },
+    {
+     "quem": "iara",
+     "retrato": "preocupado",
+     "texto": "Também tô cansada."
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Propor uma pausa de 10 minutos",
+      "efeito": {
+       "status.estresse": "-6",
+       "foco": 0.95
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "sorrindo",
+       "texto": "Melhor ideia do dia."
+      }
+     },
+     {
+      "texto": "Fazer uma lista do que cai na prova",
+      "efeito": {
+       "estudo": "+0.05",
+       "foco": 1.15
+      },
+      "resposta": {
+       "quem": "iara",
+       "retrato": "sorrindo",
+       "texto": "Organizado assim parece menos."
+      }
+     },
+     {
+      "texto": "Contar uma piada ruim",
+      "efeito": {
+       "amizade.bia": "+0.04",
+       "amizade.iara": "+0.04",
+       "status.estresse": "-4"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "rindo",
+       "texto": "Que piada horrível. Obrigada."
+      }
+     }
+    ]
+   },
+   "elenco": [
+    "bia",
+    "iara"
+   ]
+  },
+  {
+   "id": "int_tarefa_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de tarefa",
+   "tipo": "dialogo",
+   "cenario": "laboratorio",
+   "atividade": "tarefa",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "A lista tem dez exercícios. Por onde começar?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Pelos difíceis (enquanto tenho energia)",
+      "efeito": {
+       "foco": 1.2,
+       "status.energia": "-4"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Os dois primeiros doeram. O resto foi.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Pelos fáceis (pegar embalo)",
+      "efeito": {
+       "foco": 1.05,
+       "status.estresse": "-2"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Cinco feitos rapidinho. Moral lá em cima.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Copiar do Tiago",
+      "efeito": {
+       "foco": 0.7,
+       "amizade.tiago": "-0.05"
+      },
+      "resposta": [
+       {
+        "quem": "tiago",
+        "retrato": "convencido",
+        "texto": "Copia, mas na prova eu não tô do teu lado."
+       },
+       {
+        "quem": "alex",
+        "retrato": "preocupado",
+        "texto": "...Ele tem razão.",
+        "pensamento": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_tarefa_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de tarefa",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "atividade": "tarefa",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "Faz a tarefa comigo? Sozinha eu travo."
+    },
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Junto vai mais devagar... mas eu explico e aprendo.",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Fazer junto",
+      "efeito": {
+       "foco": 1.0,
+       "amizade.bia": "+0.06",
+       "estudo": "+0.03"
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "feliz",
+       "texto": "Tu é meu monitor particular agora."
+      }
+     },
+     {
+      "texto": "Fazer sozinho(a), mandar depois",
+      "efeito": {
+       "foco": 1.15
+      },
+      "resposta": {
+       "quem": "bia",
+       "retrato": "neutro",
+       "texto": "Tá bom... me manda quando terminar?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_estudar_1",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de estudar",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "atividade": "estudar",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "neutro",
+     "texto": "Biblioteca. Como vou estudar hoje?",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Fazer exercícios (rende mais, cansa mais)",
+      "efeito": {
+       "foco": 1.25,
+       "status.energia": "-5"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "cansado",
+       "texto": "Errei três, acertei sete. Agora eu sei onde tá o buraco.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Fazer um resumo à mão",
+      "efeito": {
+       "foco": 1.1
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Escrever ajuda a lembrar.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Videoaula no 2x",
+      "efeito": {
+       "foco": 0.9,
+       "status.estresse": "-3"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Rápido... será que ficou alguma coisa?",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_estudar_2",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de estudar",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "atividade": "estudar",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "O celular vibrou. Grupo da turma: 50 mensagens.",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Colocar o celular no modo avião",
+      "efeito": {
+       "foco": 1.2
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "feliz",
+       "texto": "Silêncio. Foco total.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Só dar uma olhadinha",
+      "efeito": {
+       "foco": 0.75,
+       "status.estresse": "+3"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "cansado",
+       "texto": "Era meme. Vinte minutos depois, eu ainda tava rindo de meme.",
+       "pensamento": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "int_estudar_3",
+   "quadro_storyboard": null,
+   "capitulo": 0,
+   "gatilho": "interação: começo de estudar",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_noite",
+   "atividade": "estudar",
+   "capitulo_min": 0,
+   "falas": [
+    {
+     "quem": "tiago",
+     "retrato": "convencido",
+     "texto": "Tu ainda tá nesse capítulo? Eu já tô dois na frente."
+    },
+    {
+     "quem": "alex",
+     "retrato": "preocupado",
+     "texto": "...",
+     "pensamento": true
+    }
+   ],
+   "escolha": {
+    "variavel": "_",
+    "opcoes": [
+     {
+      "texto": "Ignorar e seguir no meu ritmo",
+      "efeito": {
+       "foco": 1.15
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "neutro",
+       "texto": "Cada um tem seu caminho. O meu tem base.",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Pular pro capítulo dele",
+      "efeito": {
+       "foco": 0.8,
+       "status.estresse": "+4"
+      },
+      "resposta": {
+       "quem": "alex",
+       "retrato": "preocupado",
+       "texto": "Pulei e não entendi nada. A maldição...",
+       "pensamento": true
+      }
+     },
+     {
+      "texto": "Perguntar como ele estuda",
+      "efeito": {
+       "amizade.tiago": "+0.06",
+       "foco": 1.0
+      },
+      "resposta": [
+       {
+        "quem": "tiago",
+        "retrato": "neutro",
+        "texto": "Eu... leio tudo de madrugada."
+       },
+       {
+        "quem": "tiago",
+        "retrato": "cansado",
+        "texto": "E esqueço metade. Mas não conta pra ninguém."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tiago_madrugada",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "agendada: {\"dia\": 26, \"momento\": \"manha\", \"se\": {\"tiago_aberto\": true}}",
+   "tipo": "celular",
+   "cenario": null,
+   "quando": {
+    "dia": 26,
+    "momento": "manha",
+    "se": {
+     "tiago_aberto": true
+    }
+   },
+   "falas": [
+    {
+     "quem": "tiago",
+     "retrato": "neutro",
+     "texto": "{nome}, tá acordado(a)?"
+    },
+    {
+     "quem": "tiago",
+     "retrato": "neutro",
+     "texto": "tô estudando desde as 2 e não entra nada"
+    },
+    {
+     "quem": "tiago",
+     "retrato": "neutro",
+     "texto": "como tu faz pra lembrar das coisas?"
+    }
+   ],
+   "escolha": {
+    "variavel": "tiago",
+    "opcoes": [
+     {
+      "texto": "Eu durmo. Sério, tenta hoje",
+      "efeito": {
+       "amizade.tiago": "+0.1",
+       "tiago_dorme": true
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "neutro",
+       "texto": "...vou tentar. se eu reprovar a culpa é tua"
+      }
+     },
+     {
+      "texto": "Flashcards todo dia, 10 minutos",
+      "efeito": {
+       "amizade.tiago": "+0.06"
+      },
+      "resposta": {
+       "quem": "tiago",
+       "retrato": "neutro",
+       "texto": "parece coisa de criança mas ok"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tiago_sozinho",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "agendada: {\"dia\": 26, \"momento\": \"manha\", \"se\": {\"tiago_aberto\": false}}",
+   "tipo": "celular",
+   "cenario": null,
+   "quando": {
+    "dia": 26,
+    "momento": "manha",
+    "se": {
+     "tiago_aberto": false
+    }
+   },
+   "falas": [
+    {
+     "quem": "turma",
+     "retrato": "neutro",
+     "texto": "alguém viu o Tiago? ele não veio nas últimas aulas"
+    },
+    {
+     "quem": "bia",
+     "retrato": "neutro",
+     "texto": "vi ele dormindo na biblioteca ontem de noite..."
+    }
+   ]
+  },
+  {
+   "id": "rafa_agradece",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "agendada: {\"dia\": 30, \"momento\": \"manha\", \"se\": {\"rafa_descansa\": true}}",
+   "tipo": "celular",
+   "cenario": null,
+   "quando": {
+    "dia": 30,
+    "momento": "manha",
+    "se": {
+     "rafa_descansa": true
+    }
+   },
+   "falas": [
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "ei, lembra que tu me mandou ir dormir?"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "comecei a dizer não pra metade dos pedidos. tô dormindo 7h"
+    },
+    {
+     "quem": "rafa",
+     "retrato": "neutro",
+     "texto": "valeu mesmo. a monitoria tá melhor até"
+    }
+   ]
+  },
+  {
+   "id": "iara_resumo",
+   "quadro_storyboard": null,
+   "capitulo": 3,
+   "gatilho": "agendada: {\"dia\": 34, \"momento\": \"manha\", \"se\": {\"amizade.iara>=\": 0.4}}",
+   "tipo": "dialogo",
+   "cenario": "biblioteca_dia",
+   "quando": {
+    "dia": 34,
+    "momento": "manha",
+    "se": {
+     "amizade.iara>=": 0.4
+    }
+   },
+   "falas": [
+    {
+     "quem": "iara",
+     "retrato": "sorrindo",
+     "texto": "{nome}! Fiz um resumo de grafos pra prova. Quer?"
+    },
+    {
+     "quem": "iara",
+     "retrato": "neutro",
+     "texto": "Eu nunca tinha estudado com ninguém antes desse semestre."
+    },
+    {
+     "quem": "iara",
+     "retrato": "sorrindo",
+     "texto": "Obrigada por ter puxado conversa naquele dia."
+    }
+   ],
+   "escolha": {
+    "variavel": "iara",
+    "opcoes": [
+     {
+      "texto": "Quero! E tu entra no nosso grupo de vez?",
+      "efeito": {
+       "estudo": "+0.05",
+       "iara_no_grupo": true,
+       "amizade.iara": "+0.1"
+      },
+      "resposta": {
+       "quem": "iara",
+       "retrato": "feliz",
+       "texto": "...Entro!"
+      }
+     },
+     {
+      "texto": "Valeu, Iara!",
+      "efeito": {
+       "estudo": "+0.04"
+      },
+      "resposta": {
+       "quem": "iara",
+       "retrato": "sorrindo",
+       "texto": "De nada."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "finais": [
+  {
+   "id": "ninguem_passa_sozinho",
+   "prioridade": 1,
+   "condicao": "passou em todas E bia_ficou E tiago_ajudado",
+   "cena": null,
+   "quadro_storyboard": 60
+  },
+  {
+   "id": "equilibrio",
+   "prioridade": 2,
+   "condicao": "passou em todas E saude_media >= 40 (documento: >= 65; a equipe decidiu que 40 a 65 também é Equilíbrio)",
+   "cena": "final_equilibrio"
+  },
+  {
+   "id": "bateria_baixa",
+   "prioridade": 3,
+   "condicao": "passou em todas E saude_media < 40",
+   "cena": "final_bateria_baixa"
+  },
+  {
+   "id": "quase_la",
+   "prioridade": 4,
+   "condicao": "reprovou em 1",
+   "cena": "final_quase_la"
+  },
+  {
+   "id": "recomeco",
+   "prioridade": 5,
+   "condicao": "reprovou em 2 ou mais",
+   "cena": "final_recomeco"
+  }
+ ],
+ "dicas_balanco": [
+  {
+   "condicao": "pulou o almoço",
+   "quem": "socorro",
+   "retrato": "neutro",
+   "texto": "Menino(a), cadê tu no almoço? Cérebro não roda sem feijão!"
+  },
+  {
+   "condicao": "não passou em nenhum bebedouro",
+   "quem": "rafa",
+   "retrato": "preocupado",
+   "texto": "Hoje tu não passou em nenhum bebedouro. Em Fortaleza isso derruba qualquer um."
+  },
+  {
+   "condicao": "dormiu menos de 6 h",
+   "quem": "lucia",
+   "retrato": "neutro",
+   "texto": "Dormir pouco deixa o dia seguinte mais pesado. O sono também é estudo."
+  },
+  {
+   "condicao": "estresse > 75",
+   "quem": "lucia",
+   "retrato": "preocupado",
+   "texto": "Teu estresse tá alto. Uma pausa, uma conversa no NAMI... descansar também é estudar."
+  },
+  {
+   "condicao": "algum tópico com memória < 40%",
+   "quem": "rafa",
+   "retrato": "sorrindo",
+   "texto": "Tem matéria quase esquecida. Revisa amanhã com os flashcards, antes que suma de vez."
+  },
+  {
+   "condicao": "eficiência do dia >= 90%",
+   "quem": "bia",
+   "retrato": "rindo",
+   "texto": "Que dia, hein?! Tu planejou quase perfeito. Me ensina?"
+  },
+  {
+   "condicao": "sempre",
+   "quem": "bia",
+   "retrato": "feliz",
+   "texto": "Mais um dia vencido. Amanhã a gente continua!"
+  }
+ ],
+ "mensagens_do_dia": {
+  "2": [
+   [
+    "bia",
+    "bom dia!! hoje tem Lógica, tu vai?"
+   ]
+  ],
+  "3": [
+   [
+    "mae",
+    "bom dia! tomou café?"
+   ]
+  ],
+  "4": [
+   [
+    "turma",
+    "alguém sabe onde fica o Lab 3??"
+   ],
+   [
+    "bia",
+    "kkkkk eu sei! do lado do bloco azul"
+   ]
+  ],
+  "6": [
+   [
+    "rafa",
+    "calouros: amanhã tem monitoria 16h no lab 3"
+   ]
+  ],
+  "9": [
+   [
+    "bia",
+    "duas matérias novas Discreta parece outro idioma"
+   ]
+  ],
+  "10": [
+   [
+    "turma",
+    "LISTA 1 DE CÁLCULO É HOJE"
+   ]
+  ],
+  "12": [
+   [
+    "tiago",
+    "fiz a lista de Lógica em 20 min. moleza"
+   ]
+  ],
+  "14": [
+   [
+    "mae",
+    "mandei um dinheirinho a mais essa semana, compra uma fruta"
+   ]
+  ],
+  "17": [
+   [
+    "bia",
+    "chuva toda tarde agora, leva guarda-chuva"
+   ]
+  ],
+  "20": [
+   [
+    "rafa",
+    "dica: revisa antes de esquecer. flashcard 10 min/dia salva vidas"
+   ]
+  ],
+  "23": [
+   [
+    "bia",
+    "o pessoal tá montando um grupo de estudo na biblio"
+   ]
+  ],
+  "26": [
+   [
+    "tiago",
+    "alguém tem o resumo de Discreta? (não é pra mim, é pra um amigo)"
+   ]
+  ],
+  "28": [
+   [
+    "bia",
+    "{nome}... tu acha que eu levo jeito pra isso?"
+   ]
+  ],
+  "30": [
+   [
+    "mae",
+    "falta pouco! tô contando os dias pra tu vir pra casa"
+   ]
+  ],
+  "34": [
+   [
+    "iara",
+    "fiz um resumo de grafos, quer?"
+   ]
+  ],
+  "37": [
+   [
+    "bia",
+    "uma prova a menos!!"
+   ]
+  ],
+  "38": [
+   [
+    "rafa",
+    "só mais uma. tu consegue."
+   ]
+  ]
+ }
+}
